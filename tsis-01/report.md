@@ -107,7 +107,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
 | CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
 | CP4 Quality | 2026-12-01 | 0e46b41 (quality follow-up to 690ffbe) | None | Independent review found a locale race and a responsive-test gap; added a request-generation guard, removed the fixed body minimum width and recorded a local browser test. The changes are not deployed yet. |
-| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Captured the public site and recorded the mobile overflow and cross-client DNS discrepancy. Upload of the latest local source, a second-person test and the student reflection remain outstanding. |
+| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Captured the public site and recorded the mobile overflow and cross-client DNS discrepancy. A friend/classmate test was reported later on 2026-12-02 and is documented in §7.4; uploading the latest local source and writing the student reflection remain outstanding. |
 
 ---
 
@@ -317,7 +317,7 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.575s` / `OK` |
-| TSIS checker | 26 assignment structure checks | Latest run: `23 PASS · 3 FAIL · 0 ERROR`; the remaining checker failures are recorded in §9.3 and `submission.yml`. |
+| TSIS checker | 26 assignment structure checks | Latest run: `24 PASS · 2 FAIL · 0 ERROR`; the remaining checker failures are recorded in §9.3 and `submission.yml`. |
 
 ```text
 ..............
@@ -333,9 +333,10 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| Not conducted | | | |
+| Friend/classmate (name withheld; owner-reported, 2026-12-02) | Followed the suggested tasks: find the contact section, switch language while staying there, and check the mobile layout. Device/browser and viewport were not reported. | The owner reports that the friend found no problems. No detailed observations were supplied. | None; no issue or correction was reported. |
 
-No other person tested the page in this session; no user findings or corrections are available.
+This result is reported by the owner and was not independently observed here. Ask the tester for their
+device/browser and viewport if those details are available; do not infer them from the AI walkthrough.
 
 ### 7.5 Security and dependability
 
@@ -397,7 +398,7 @@ submission. At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) a
 | Release tag | `tsis-01-release` (tagged to the final site-source commit) |
 | Launch date | 2026-12-01 (owner-confirmed first publication date; the URL was independently verified in the integrated browser on this date) |
 | Hosting limitations | The owner supplied an InfinityFree URL, but hosting-control-panel access is unavailable here. Direct PowerShell and web-fetch requests returned an InfinityFree DNS error page while the integrated browser served the page and assets. |
-| Known limitations | Cross-client public reachability remains unresolved. The deployed narrow-width screenshot records horizontal overflow; the latest local CSS/JavaScript fixes have not been uploaded or rechecked. A reliable exact 320 px CSS viewport, the student-authored reflection and a second-person user test remain outstanding. The owner reports reviewing the translations; no independent language review was performed. |
+| Known limitations | Cross-client public reachability remains unresolved. The deployed narrow-width screenshot records horizontal overflow; the latest local CSS/JavaScript fixes have not been uploaded or rechecked. A reliable exact 320 px CSS viewport and the student-authored reflection remain outstanding. The owner reports that a friend/classmate found no issues, but the tester's device and viewport were not reported. The owner reviewed the translations; no independent language review was performed. |
 
 ### 9.2 Checks on the deployed site
 
@@ -418,7 +419,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | A1 | Two exchanges (implementation and review) are recorded; the planning, testing, debugging and refactoring exchanges were not captured. |
-| L11 | No second person tested the site; a human test and correction record are missing. |
 | L15 | The required 400-600-word reflection must be written by the student; it is not generated here. |
 
 ---

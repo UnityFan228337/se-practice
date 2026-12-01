@@ -25,7 +25,7 @@ submission declarations.
 decisions and the reflection are my own judgement, written by me:** no; these materials are AI-assisted drafts and require the student's own review. The reflection is intentionally not written here.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** no; two exchanges are recorded, other required phases are missing, and the student must review the test observations before submission.
+was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Four required AI phases are also missing from the evidence log.
 
 **No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes; there are no credentials.
 
