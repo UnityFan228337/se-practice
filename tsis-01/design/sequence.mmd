@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as index.html
+    participant App as app.js
+    participant Locale as locale JSON
+    Visitor->>Page: Open page with lang query or default
+    Page->>App: Load application script
+    App->>Locale: Fetch selected language file
+    Locale-->>App: Return translated strings and metadata
+    App-->>Page: Render text and set html lang/title
+    Visitor->>Page: Select another language
+    Page->>App: Change locale, retain URL hash
+    App->>Locale: Fetch selected language file
+    Locale-->>App: Return translated strings
+    App-->>Page: Update labels without losing section

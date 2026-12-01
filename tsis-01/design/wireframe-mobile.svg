@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile low-fidelity wireframe</title>
+  <desc id="desc">A narrow portfolio layout with stacked navigation, language controls, privacy note and GitHub contact.</desc>
+  <rect width="390" height="844" fill="#f3f5f7"/>
+  <rect x="12" y="18" width="366" height="808" rx="16" fill="#fff" stroke="#718096" stroke-width="2"/>
+  <rect x="28" y="38" width="334" height="94" rx="8" fill="#e2e8f0"/>
+  <text x="45" y="72" font-family="sans-serif" font-size="17" fill="#1a202c">Portfolio / UnityFan228337</text>
+  <text x="45" y="108" font-family="sans-serif" font-size="16" fill="#1a202c">Home   Contact   kk | ru | en</text>
+  <rect x="28" y="158" width="334" height="310" rx="12" fill="#edf2f7" stroke="#a0aec0"/>
+  <text x="48" y="198" font-family="sans-serif" font-size="14" fill="#4a5568">INTRO + PAGE TITLE</text>
+  <text x="48" y="245" font-family="sans-serif" font-size="25" fill="#1a202c">Personal portfolio</text>
+  <text x="48" y="294" font-family="sans-serif" font-size="16" fill="#4a5568">Personal biography and</text>
+  <text x="48" y="320" font-family="sans-serif" font-size="16" fill="#4a5568">project claims are omitted</text>
+  <text x="48" y="346" font-family="sans-serif" font-size="16" fill="#4a5568">until verified.</text>
+  <rect x="48" y="378" width="242" height="46" rx="23" fill="#2b6cb0"/>
+  <text x="65" y="408" font-family="sans-serif" font-size="16" fill="#fff">Open GitHub profile</text>
+  <rect x="28" y="490" width="334" height="200" rx="12" fill="#fff" stroke="#a0aec0"/>
+  <text x="48" y="535" font-family="sans-serif" font-size="18" fill="#1a202c">Privacy and content note</text>
+  <text x="48" y="575" font-family="sans-serif" font-size="15" fill="#4a5568">Only the public GitHub username</text>
+  <text x="48" y="600" font-family="sans-serif" font-size="15" fill="#4a5568">was provided; no sensitive details</text>
+  <text x="48" y="625" font-family="sans-serif" font-size="15" fill="#4a5568">are shown.</text>
+  <text x="30" y="743" font-family="sans-serif" font-size="14" fill="#718096">Footer · privacy statement · locale control</text>
+</svg>

@@ -103,8 +103,8 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-01 | Recorded in the first checkpoint commit; hash to be added at CP2 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
-| CP2 Design | | | | |
+| CP1 Requirements | 2026-12-01 | b9a1212 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
+| CP2 Design | 2026-12-01 | Recorded in the design checkpoint commit; hash to be added at CP3 | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -132,7 +132,7 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| | | |
+| none | No framework, template, icon set, external font, image or third-party library is used. | n/a |
 | | | |
 | | | |
 | | | |
@@ -159,29 +159,35 @@ language version exists (`n/a` for an image without text).
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Portfolio landing page
+├── Home
+│   ├── Intro / privacy note
+│   ├── GitHub contact
+│   └── Language selector (kk / ru / en)
+└── Footer
+    └── Privacy note
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | [wireframe-desktop.svg](./design/wireframe-desktop.svg) |
+| Mobile | [wireframe-mobile.svg](./design/wireframe-mobile.svg) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | [sequence.mmd](./design/sequence.mmd) |
+| Structure | component | [component.mmd](./design/component.mmd) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Single semantic HTML document; navigation, intro, contact and privacy note; CSS handles presentation and JavaScript renders the locale data. |
+| Navigation | Same-page anchor links to the intro and contact sections; one static entry route. |
+| Language switching | The language control updates `?lang=kk|ru|en` and preserves the current hash; JavaScript loads matching JSON and updates document `lang` and metadata. |
+| Storage | No server or database. Locale copy is static JSON; no personal information or preference is stored. |
 
 ### 4.4 Design decisions
 
@@ -189,8 +195,8 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Keep a single-page static site with locale JSON files | Separate pages or a framework | Smaller attack surface and easy free static hosting, at the cost of a small client-side locale loader. |
+| 2 | Omit photographs and unverified profile claims | Use stock imagery and generic biography | Avoids licensing/privacy risks and false claims, but makes the portfolio intentionally sparse until the owner supplies verified content. |
 
 ### 4.5 Reused components
 
