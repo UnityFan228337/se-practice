@@ -106,8 +106,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-01 | b9a1212 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
 | CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
 | CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
-| CP4 Quality | 2026-12-01 | Recorded in the quality checkpoint commit; hash to be added at CP5 | None | Reviewed and refined locale error handling, added focused automated tests and recorded local browser checks. Hosting, a second-person test and independent AI review remain outstanding. |
-| CP5 Launch | 2026-12-01 | Not launched; final local checkpoint will be recorded at CP5 | Hosting details requested; no URL/account supplied. | Deployment was not performed. Live screenshots/checks and the student's own reflection remain blocked rather than fabricated. |
+| CP4 Quality | 2026-12-01 | 690ffbe | None | Reviewed and refined locale error handling, added focused automated tests and recorded local browser checks. Hosting, a second-person test and independent AI review remain outstanding. |
+| CP5 Launch | 2026-12-01 | 690ffbe (last site commit; no public launch) | Hosting details requested; no URL/account supplied. | Finished local checks and recorded deployment blockers; no host upload, public release or tag was made. |
 
 ---
 
@@ -314,13 +314,13 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.578s` / `OK` |
-| TSIS checker | 26 assignment structure checks | `11 PASS · 15 FAIL · 0 ERROR` at the CP3 baseline; CP4/CP5 reruns recorded in submission.yml. |
+| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.561s` / `OK` |
+| TSIS checker | 26 assignment structure checks | Final CP4 run: `19 PASS · 7 FAIL · 0 ERROR`; the declaration records this run. |
 
 ```text
 ..............
 ----------------------------------------------------------------------
-Ran 14 tests in 0.578s
+Ran 14 tests in 0.561s
 
 OK
 ```
@@ -387,7 +387,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | Not deployed; no URL supplied |
-| Final commit | To be recorded after CP5 commit |
+| Final commit | 690ffbe (final site source; close-out docs do not change the site) |
 | Release tag | Not created; no launch occurred |
 | Launch date | Not launched |
 | Hosting limitations | InfinityFree account, subdomain, SSL certificate and upload were not provided or configured. |
@@ -414,7 +414,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | No public desktop/mobile launch screenshots exist because the site was not deployed. |
 | E2 | No per-language launch screenshots exist because the site was not deployed. |
 | A1 | Only one implementation prompt exists in this work log; six complete phase-specific exchanges were not provided. |
-| L4 | CP4/CP5 checkpoint hashes are not recorded yet; CP5 launch is blocked. |
 | L11 | No second person tested the site; a human test and correction record are missing. |
 | L13 | No separate reviewer agent was used; only a not-sent status is recorded, not review findings. |
 | L14 | No HTTPS URL, launch date, release tag or hosted checks can be truthfully reported. |
