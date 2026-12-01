@@ -105,9 +105,9 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-01 | b9a1212 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
 | CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
-| CP3 Prototype | 2026-12-01 | Recorded in the prototype checkpoint commit; hash to be added at CP4 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
+| CP4 Quality | 2026-12-01 | Recorded in the quality checkpoint commit; hash to be added at CP5 | None | Reviewed and refined locale error handling, added focused automated tests and recorded local browser checks. Hosting, a second-person test and independent AI review remain outstanding. |
+| CP5 Launch | 2026-12-01 | Not launched; final local checkpoint will be recorded at CP5 | Hosting details requested; no URL/account supplied. | Deployment was not performed. Live screenshots/checks and the student's own reflection remain blocked rather than fabricated. |
 
 ---
 
@@ -120,11 +120,11 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Intro and privacy copy | yes | yes | yes | Original copy drafted by Copilot for the owner; no personal bio supplied. | No third-party material; owner review is still required. |
+| Navigation labels | yes | yes | yes | Original locale strings in `site/locales/*.json`; project author. | Original project content; human translation review pending. |
+| Language controls and error messages | yes | yes | yes | Copilot-generated locale strings, stored with the project; project author. | No external translation service or third-party assets; owner review pending. |
+| GitHub contact link | yes | yes | yes | Public username `UnityFan228337`, supplied by the owner; profile owner controls destination. | Link only; no profile content copied. |
+| Page title and description | yes | yes | yes | Original metadata in locale JSON files; drafted by Copilot. | No third-party material; owner review pending. |
 
 ### 3.2 Personal details
 
@@ -132,25 +132,27 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| none | No framework, template, icon set, external font, image or third-party library is used. | n/a |
-| | | |
-| | | |
-| | | |
-| | | |
+| GitHub username | public | Owner supplied the public handle for a link; it is the only identifying detail on the page. |
+| Student ID | omitted | The assignment forbids publishing it on the website; it is not present in `site/`. |
+| Home address | omitted | Not needed for a public portfolio and not supplied. |
+| Phone number | omitted | Avoids exposing a personal contact channel; not supplied. |
+| Personal e-mail | omitted | A public GitHub profile is the chosen contact route; no e-mail was supplied. |
+| Grades, certificates and identity documents | omitted | These are private records and are not needed for this page. |
+| Education, major and achievements | omitted | No verified details were supplied; no claims are invented. |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | | |
-| Copyright | | |
-| False claims | | |
-| Bias in generated text | | |
-| Account security | | |
+| Oversharing | A public page could reveal a private identifier or direct contact details. | Published only the owner-supplied public GitHub username; omitted student ID, address, phone, e-mail and documents. |
+| Copyright | Unlicensed photos, fonts, icons or copied text could infringe rights. | Used no third-party images, fonts, icons, framework, template or copied profile content. |
+| False claims | AI could invent education, projects or awards. | Omitted biography and project claims until the owner supplies verified facts; checked all site copy for unsupported claims. |
+| Bias in generated text | Generic generated copy could misrepresent the owner's identity or background. | Kept copy neutral and disclosed that personal details are intentionally absent; owner review is still needed. |
+| Account security | A form or credentials could expose an account or collect unnecessary data. | No login, form, credential, analytics or backend is included; GitHub is an external public profile link. |
 
 ### 3.4 Contact method
 
-<!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
+The only contact route is the public GitHub profile `UnityFan228337`. It avoids publishing a phone number, home address or private e-mail address.
 
 ---
 
@@ -205,7 +207,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | No framework, template, icon set, external font, image or third-party library is used. | n/a |
 
 ---
 
@@ -213,7 +215,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (to be recorded after the prototype checkpoint commit)
+**First usable output, committed unchanged:** `22ac834`
 
 The exact initial prompt:
 
@@ -228,11 +230,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | No generated prototype code was removed in the initial-output commit; review was deferred to CP4. |
-| Placeholder text | No Lorem ipsum or fictional name was added; biography/project sections explicitly disclose that verified details were not supplied. |
+| Unused code | CP4 search and review found an unused `pageUrl` constant in `site/app.js`; it was removed. |
+| Placeholder text | Searched the released source for placeholder markers and common sample names; none found. Biography/project sections explicitly disclose that verified details were not supplied. |
 | Fabricated claims | No education, achievement or project facts; only the user-supplied public GitHub username is shown. |
-| Exposed secrets | No credentials are included; student ID is not in `site/`. |
-| Unnecessary packages | None; the site uses browser-native HTML/CSS/JavaScript and JSON only. |
+| Exposed secrets | Searched `site/` for credentials and the student ID; none found. |
+| Unnecessary packages | No package manifest or dependencies exist; verified by inspecting the site tree. |
 
 ---
 
@@ -245,23 +247,25 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home | navigation | Басты бет | Главная | Home |
+| Contact | navigation | Байланыс | Контакты | Contact |
+| Choose language | navigation | Қазақша / Русский / English | Қазақша / Русский / English | Қазақша / Русский / English |
+| GitHub profile action | button | GitHub профилін ашу | Открыть профиль GitHub | Open GitHub profile |
+| Visit profile | button | Профильге өту | Открыть профиль | Visit profile |
+| Unsupported language notice | validation | Бұл тіл қолжетімді емес. Ағылшын нұсқасы көрсетілді. | Этот язык недоступен. Показана английская версия. | That language is unavailable. The English version is shown. |
+| Locale load failure | validation | Тілді жүктеу мүмкін болмады. Бетті жаңартып көріңіз. | Не удалось загрузить язык. Попробуйте обновить страницу. | The language file could not be loaded. Please reload the page. |
+| Page title | metadata | Жеке портфолио | Личное портфолио | Personal portfolio |
+| Page description | metadata | Құпиялылықты ескеретін көптілді портфолио парағы. | Многоязычная страница портфолио с приоритетом конфиденциальности. | A multilingual portfolio landing page designed with privacy in mind. |
+| Privacy copy | content | Жеке мәліметтер әдейі шектелген. Құпия ақпарат жарияланбайды. | Публикуемые личные сведения намеренно ограничены. Конфиденциальная информация не размещается. | Personal details are limited by choice. No sensitive information is published. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Copilot drafted the copy; JSON key parity and local browser rendering were checked. The owner has not yet reviewed the translations, so human review is outstanding. |
+| How the switch keeps the visitor on the same page | JavaScript updates the existing document, adds the locale query parameter with `history.pushState`, and preserves the current URL hash. Back/forward navigation reloads the locale state. |
+| `lang` attribute per language | `app.js` sets the document `lang` to `kk`, `ru` or `en` after the selected locale loads. |
+| UTF-8 and Kazakh letters checked on the deployed site | Source files are UTF-8 and local rendering preserved Kazakh Cyrillic. There is no deployed site, so the required hosted-site check is not done. |
 
 ---
 
@@ -273,12 +277,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, FR-05, FR-06 | T-02, T-12 | PASS |
+| AC-02 | FR-02, FR-03 | T-02 | PASS |
+| AC-03 | FR-04 | T-04 | PASS |
+| AC-04 | FR-08, NFR-01 | T-03 | FAIL |
+| AC-05 | FR-07 | T-10 | PASS |
+| AC-06 | NFR-03 | T-06, T-07 | PASS |
 
 ### 7.2 Executed tests
 
@@ -288,18 +292,21 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Request the home page and verify Home/Contact links point to existing sections. | Both navigation destinations exist. | Both anchors and targets found by `test_navigation_targets_existing_sections`. | PASS | Local Python 3, 2026-12-01 |
+| T-02 | language switching | Load kk, switch to ru and en, and check translated title, `lang` and `#contact`. | Locale updates without losing the section. | Browser showed kk/ru/en content; Russian and English titles and `#contact` were retained. | PASS | Integrated browser, 2026-12-01 |
+| T-03 | responsive layout | Request a 320 px viewport and compare document width to viewport. | No horizontal overflow at 320 px. | Browser tool clamped the viewport to 400 px; no overflow at its observed 400 px, so 320 px behavior remains unverified. | FAIL | Integrated browser, 2026-12-01 |
+| T-04 | links | Inspect the primary contact destination and safe external-link attributes. | Both contact links target the supplied GitHub profile with `noopener noreferrer`. | Two links matched `https://github.com/UnityFan228337`; attributes present. | PASS | Local HTTP + Python unittest, 2026-12-01 |
+| T-05 | forms | Check whether any form or form endpoint exists. | No form or endpoint is shipped; there is no unsupported nonfunctional form. | `test_no_form_or_remote_script_is_present` passed; site has no form. | PASS | Local Python 3, 2026-12-01 |
+| T-06 | accessibility | Inspect landmarks, skip link and visible keyboard-focus CSS. | Main landmarks and keyboard focus affordance exist. | `header`, `nav`, `main`, `footer`, skip link and `:focus-visible` rule found. | PASS | Local Python 3, 2026-12-01 |
+| T-07 | browser compatibility | Load the page and change locale in the integrated browser. | JavaScript renders the locale and metadata without a runtime error. | Kazakh, Russian and English content rendered in the integrated browser; browser version was not exposed. | PASS | Integrated browser, 2026-12-01 |
+| T-08 | error handling | Open an unsupported `?lang=xx` URL. | Fall back to English and display an accessible notice. | English rendered, `lang=en`, `#contact` preserved and a visible alert announced the unsupported language. | PASS | Integrated browser, 2026-12-01 |
+| T-09 | deployed-site | Attempt to verify the public HTTPS deployment and hosted assets. | Public URL responds over HTTPS and serves the tested page. | No deployment or public URL was supplied; the hosted check could not be performed. | FAIL | Not deployed, 2026-12-01 |
+| T-10 | privacy | Search site files for the supplied student ID and private contact data. | No student ID or personal e-mail is present in `site/`. | `test_private_identifiers_are_not_in_site_source` passed; no ID or mailto link found. | PASS | Local Python 3, 2026-12-01 |
+| T-11 | metadata | Check UTF-8, document title and page description setup. | Valid UTF-8 declaration, title and translated metadata keys exist. | `test_document_declares_utf8_and_title` and locale metadata checks passed. | PASS | Local Python 3, 2026-12-01 |
+| T-12 | translations | Compare required locale keys and required controls across JSON files. | kk, ru and en dictionaries have matching required keys. | `test_locale_dictionaries_have_matching_keys` and translation-content test passed. | PASS | Local Python 3, 2026-12-01 |
+| T-13 | responsive layout | Inspect CSS breakpoints and mobile width constraints. | A mobile media rule and 320 px minimum are defined. | `@media (max-width: 720px)` and `min-width: 320px` found; this is source inspection, not a 320 px visual test. | PASS | Local Python 3, 2026-12-01 |
+| T-14 | error handling | Intercept the English locale JSON request with HTTP 503. | Show an accessible failure message and log the HTTP error. | Browser showed the translated alert; console recorded HTTP 503 and locale failure. | PASS | Integrated browser, 2026-12-01 |
+| T-15 | accessibility | Search HTML for images and confirm no unlabeled image is shipped. | Every image has useful alt text, or no images are used. | No image elements or image assets are used. | PASS | Local Python 3, 2026-12-01 |
 
 ### 7.3 Automated checks
 
@@ -307,10 +314,15 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.578s` / `OK` |
+| TSIS checker | 26 assignment structure checks | `11 PASS · 15 FAIL · 0 ERROR` at the CP3 baseline; CP4/CP5 reruns recorded in submission.yml. |
 
 ```text
-(paste here)
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.578s
+
+OK
 ```
 
 ### 7.4 Manual user test
@@ -319,18 +331,20 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Not conducted | | | |
+
+No other person tested the page in this session; no user findings or corrections are available.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Not verified | No public deployment or certificate is available. |
+| Input validation | Limited | No user form/input exists; locale query values are allow-listed and unsupported values visibly fall back to English. |
+| Secret handling | Pass locally | No credentials are used; the checker and source scan found no student ID in `site/`. |
+| Authentication (`none`, or the threat model) | none | The page publishes only the public GitHub link; no private data or login is present. |
+| Graceful failure | Pass locally | Missing/failed locale requests are logged and surfaced in an accessible alert rather than silently ignored. |
+| Backup of source files | Partial | Git commits preserve local checkpoints; no remote push or separate backup was performed. |
 
 ---
 
@@ -342,10 +356,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The supplied handout and `README.md`; report FR/NFR, stories and acceptance criteria. |
+| Repository map | `site/` implementation, `design/` wireframes/diagrams, `tests/` checker and site tests, `report.md`, `submission.yml`, `ai-evidence.md`. |
+| Constraints | No biography facts, no credentials, no paid dependencies, and no fabricated deployment, human-test or review evidence. |
+| Relevant files | `site/index.html`, `site/app.js`, `site/styles.css`, `site/locales/*.json`, `design/*.mmd`, `tests/test_site.py`, and `tests/check_tsis.py`. |
 
 ### 8.2 The agentic review
 
@@ -353,7 +367,7 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Not sent. No independent reviewer agent was used, so an exact reviewer prompt and agent findings cannot be reported.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -362,11 +376,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Independent agent review | not performed | No reviewer exchange was provided; I will not invent accepted, corrected or rejected suggestions. | No review evidence. |
 
 ---
 
@@ -376,12 +386,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | Not deployed; no URL supplied |
+| Final commit | To be recorded after CP5 commit |
+| Release tag | Not created; no launch occurred |
+| Launch date | Not launched |
+| Hosting limitations | InfinityFree account, subdomain, SSL certificate and upload were not provided or configured. |
+| Known limitations | No public URL, no hosted screenshots, no 320 px browser observation, no independent reviewer, no second-person user test, translation review and reflection still require the owner's input. |
 
 ### 9.2 Checks on the deployed site
 
@@ -389,11 +399,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | FAIL | Verified only in the local browser; no deployed URL exists. |
+| Every navigation path | FAIL | Local anchors work; hosted navigation is unverified. |
+| Every asset (images, fonts, styles) | FAIL | Local styles load; no hosted asset check was possible. |
+| Every form | FAIL | There is no form; deployed-site requirement is not applicable until a URL exists. |
+| Mobile layout | FAIL | Local browser viewport could not be set below 400 px; hosted mobile layout was not tested. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -401,7 +411,14 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | No public desktop/mobile launch screenshots exist because the site was not deployed. |
+| E2 | No per-language launch screenshots exist because the site was not deployed. |
+| A1 | Only one implementation prompt exists in this work log; six complete phase-specific exchanges were not provided. |
+| L4 | CP4/CP5 checkpoint hashes are not recorded yet; CP5 launch is blocked. |
+| L11 | No second person tested the site; a human test and correction record are missing. |
+| L13 | No separate reviewer agent was used; only a not-sent status is recorded, not review findings. |
+| L14 | No HTTPS URL, launch date, release tag or hosted checks can be truthfully reported. |
+| L15 | The required 400-600-word reflection must be written by the student; it is not generated here. |
 
 ---
 
@@ -415,3 +432,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+Not supplied: the student must write this reflection independently; an assistant-generated personal reflection would not satisfy the assignment.

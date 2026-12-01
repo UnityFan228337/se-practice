@@ -1,38 +1,38 @@
 # AI Usage Disclosure — TSIS #01
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced. Every claim on your website is yours.
+This work was produced with AI assistance. The exact model is not displayed by the tool. The
+student remains responsible for confirming the facts, translations, test observations and
+submission declarations.
 
 | Tool / platform | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | first version (Task 4) | |
-| | | agentic review (Task 7) | |
-| | | translations (Task 5), if any | |
-| | | | |
+| Copilot SDK in VS Code | Model not displayed; account plan/free-token status not confirmed | Requirements draft, static first implementation, translation draft, test planning and code cleanup | `report.md`, `site/`, `design/`, `tests/test_site.py`, `ai-evidence.md`, `submission.yml`, this file |
+| Independent reviewing agent | Not used | Required agentic review remains outstanding | None |
 
-**I used only free plans and free tokens; I bought no subscription, host or domain:** yes / no
+**I used only free plans and free tokens; I bought no subscription, host or domain:** no (not confirmed; do not claim until verified)
 
-**Every fact about me on the website is true, and I checked every sentence the AI wrote about me:** yes / no
+**Every fact about me on the website is true, and I checked every sentence the AI wrote about me:** yes for the limited fact that the owner supplied the public GitHub username; no biography claims were added. Owner review remains required.
 
-**No student ID, home address, phone number, grades or documents are published:** yes / no
+**No student ID, home address, phone number, grades or documents are published:** yes; the student ID is only present in `submission.yml`, not in `site/`.
 
-**I have permission for every photo or detail about another person on the site:** yes / no
+**I have permission for every photo or detail about another person on the site:** yes; no other person's information or image is used.
 
-**I reviewed every translation myself; automated translation only assisted:** yes / no
+**I reviewed every translation myself; automated translation only assisted:** no; owner review is outstanding.
 
-**Every important finding of the agentic review was verified by me before I acted on it:** yes / no
+**Every important finding of the agentic review was verified by me before I acted on it:** no separate reviewing agent was used.
 
 **The requirements, the privacy decisions, the design decisions, the test verdicts, the review
-decisions and the reflection are my own judgement, written by me:** yes / no
+decisions and the reflection are my own judgement, written by me:** no; these materials are AI-assisted drafts and require the student's own review. The reflection is intentionally not written here.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** yes / no
+was observed:** no; only one implementation exchange is recorded, and the student must review the test observations before submission.
 
-**No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes / no
+**No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes; there are no credentials.
 
 **Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. You will be asked to explain your code at the defence. -->
 
-Signed: <your name>
-Date:
+Student review not supplied. In particular, verify the locale strings, `history.pushState` behavior,
+and static-host assumptions before accepting this work as your own.
+
+Signed: not supplied
+Date: 2026-12-01

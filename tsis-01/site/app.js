@@ -7,11 +7,13 @@ const languageErrors = {
 
 const languageLinks = [...document.querySelectorAll("[data-locale]")];
 const status = document.querySelector("#language-status");
-const pageUrl = new URL(window.location.href);
 
 function requestedLocale() {
   const value = new URL(window.location.href).searchParams.get("lang");
-  return supportedLocales.includes(value) ? value : "en";
+  return {
+    locale: supportedLocales.includes(value) ? value : "en",
+    unsupported: value !== null && !supportedLocales.includes(value),
+  };
 }
 
 function applyLocale(locale, messages) {
@@ -21,7 +23,7 @@ function applyLocale(locale, messages) {
 
   for (const element of document.querySelectorAll("[data-i18n]")) {
     const key = element.dataset.i18n;
-    if (Object.hasOwn(messages, key)) {
+    if (Object.prototype.hasOwnProperty.call(messages, key)) {
       element.textContent = messages[key];
     }
   }
@@ -45,9 +47,10 @@ async function loadLocale(locale) {
   }
   const messages = await response.json();
   applyLocale(locale, messages);
+  return messages;
 }
 
-async function selectLocale(locale, updateHistory) {
+async function selectLocale(locale, updateHistory, unsupported = false) {
   if (!supportedLocales.includes(locale)) {
     locale = "en";
   }
@@ -58,7 +61,10 @@ async function selectLocale(locale, updateHistory) {
   }
 
   try {
-    await loadLocale(locale);
+    const messages = await loadLocale(locale);
+    if (unsupported) {
+      status.textContent = messages.languageUnavailable;
+    }
   } catch (error) {
     console.error("Unable to load locale", error);
     status.textContent = languageErrors[locale];
@@ -73,7 +79,9 @@ for (const link of languageLinks) {
 }
 
 window.addEventListener("popstate", () => {
-  void selectLocale(requestedLocale(), false);
+  const requested = requestedLocale();
+  void selectLocale(requested.locale, false, requested.unsupported);
 });
 
-void selectLocale(requestedLocale(), false);
+const requested = requestedLocale();
+void selectLocale(requested.locale, false, requested.unsupported);

@@ -8,6 +8,8 @@
   "intro": "This page is a starting point for a personal portfolio.",
   "privacy": "Personal biography and project claims are omitted until the owner supplies verified details.",
   "githubButton": "Open GitHub profile",
+  "languageUnavailable": "That language is unavailable. The English version is shown.",
+  "languageLoadError": "The language file could not be loaded. Please reload the page.",
   "contactEyebrow": "CONTACT",
   "contactTitle": "Find me on GitHub",
   "contactText": "GitHub is the only contact channel shared on this page.",
