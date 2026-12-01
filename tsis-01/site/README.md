@@ -14,7 +14,7 @@ Open <http://localhost:8000>. A local HTTP server is required because the langua
 
 ## Deploy
 
-Copy the contents of this directory to the hosting provider's web root. The site has no build step, backend, dependencies or credentials. Verify the HTTPS URL and all three locales after upload; this repository does not claim that deployment has occurred.
+Copy the contents of this directory to the hosting provider's web root. The site has no build step, backend, dependencies or credentials. The owner supplied `https://tsis.free.nf/`, which the integrated browser loaded on 2026-12-01; direct HTTP clients returned an InfinityFree DNS error page. The current hosting version has a narrow-width overflow. The local fix has not yet been uploaded, so recheck the deployed HTTPS URL and all three locales after uploading.
 
 ## Structure and conventions
 

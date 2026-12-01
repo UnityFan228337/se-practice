@@ -92,9 +92,9 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Locale and responsive shell | US-01, US-04 / FR-01, FR-08 | must | 1 | Planned |
-| Language persistence, navigation and accessibility | US-02, US-06 / FR-02, FR-03, FR-05, FR-06 | must | 2 | Planned |
-| Verified GitHub contact and privacy copy | US-03, US-05 / FR-04, FR-07 | should | 2 | Planned |
+| Locale and responsive shell | US-01, US-04 / FR-01, FR-08 | must | 1 | Implemented; deployed narrow-width fix pending |
+| Language persistence, navigation and accessibility | US-02, US-06 / FR-02, FR-03, FR-05, FR-06 | must | 2 | Implemented; request-race guard added |
+| Verified GitHub contact and privacy copy | US-03, US-05 / FR-04, FR-07 | should | 2 | Implemented |
 
 ### 2.5 Checkpoints
 
@@ -106,8 +106,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-01 | b9a1212 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
 | CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
 | CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
-| CP4 Quality | 2026-12-01 | 690ffbe | None | Reviewed and refined locale error handling, added focused automated tests and recorded local browser checks. Hosting, a second-person test and independent AI review remain outstanding. |
-| CP5 Launch | 2026-12-01 | 690ffbe (last site-source commit) | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser reached the site, but direct PowerShell and web-fetch requests returned an InfinityFree DNS error page. | Recorded browser checks and the cross-client discrepancy; hosting-control-panel access and global reachability remain unverified. |
+| CP4 Quality | 2026-12-01 | 0e46b41 (quality follow-up to 690ffbe) | None | Independent review found a locale race and a responsive-test gap; added a request-generation guard, removed the fixed body minimum width and recorded a local browser test. The changes are not deployed yet. |
+| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Captured the public site and recorded the mobile overflow and cross-client DNS discrepancy. Upload of the latest local source, a second-person test and the student reflection remain outstanding. |
 
 ---
 
@@ -280,7 +280,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | AC-01 | FR-01, FR-05, FR-06 | T-02, T-12 | PASS |
 | AC-02 | FR-02, FR-03 | T-02 | PASS |
 | AC-03 | FR-04 | T-04 | PASS |
-| AC-04 | FR-08, NFR-01 | T-03 | FAIL |
+| AC-04 | FR-08, NFR-01 | T-03, T-17 | FAIL |
 | AC-05 | FR-07 | T-10 | PASS |
 | AC-06 | NFR-03 | T-06, T-07 | PASS |
 
@@ -294,19 +294,21 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | --- | --- | --- | --- | --- | --- | --- |
 | T-01 | navigation | Request the home page and verify Home/Contact links point to existing sections. | Both navigation destinations exist. | Both anchors and targets found by `test_navigation_targets_existing_sections`. | PASS | Local Python 3, 2026-12-01 |
 | T-02 | language switching | Load kk, switch to ru and en, and check translated title, `lang` and `#contact`. | Locale updates without losing the section. | Browser showed kk/ru/en content; Russian and English titles and `#contact` were retained. | PASS | Integrated browser, 2026-12-01 |
-| T-03 | responsive layout | Request a 320 px viewport and compare document width to viewport. | No horizontal overflow at 320 px. | Viewport emulation was inconsistent: a 320 px request reported `innerWidth` values of 400 and 1281 in separate runs. No reliable 320 px rendering or overflow result could be established. | FAIL | Integrated browser, 2026-12-01 |
+| T-03 | responsive layout | Open the deployed site at a narrow viewport and compare `scrollWidth` with the available client width. | No horizontal document overflow at widths from 320 px. | At the closest measurable CSS width (321 px), the deployed page reported `innerWidth=321`, `clientWidth=302` and `scrollWidth=320`; it therefore had horizontal overflow. The local source no longer sets `body { min-width: 320px; }`, but this fix has not been deployed. | FAIL | Integrated browser, public URL, 2026-12-01 |
 | T-04 | links | Inspect the primary contact destination and safe external-link attributes. | Both contact links target the supplied GitHub profile with `noopener noreferrer`. | Two links matched `https://github.com/UnityFan228337`; attributes present. | PASS | Local HTTP + Python unittest, 2026-12-01 |
 | T-05 | forms | Check whether any form or form endpoint exists. | No form or endpoint is shipped; there is no unsupported nonfunctional form. | `test_no_form_or_remote_script_is_present` passed; site has no form. | PASS | Local Python 3, 2026-12-01 |
 | T-06 | accessibility | Inspect landmarks, skip link and visible keyboard-focus CSS. | Main landmarks and keyboard focus affordance exist. | `header`, `nav`, `main`, `footer`, skip link and `:focus-visible` rule found. | PASS | Local Python 3, 2026-12-01 |
 | T-07 | browser compatibility | Load the page and change locale in the integrated browser. | JavaScript renders the locale and metadata without a runtime error. | Kazakh, Russian and English content rendered in the integrated browser; browser version was not exposed. | PASS | Integrated browser, 2026-12-01 |
 | T-08 | error handling | Open an unsupported `?lang=xx` URL. | Fall back to English and display an accessible notice. | English rendered, `lang=en`, `#contact` preserved and a visible alert announced the unsupported language. | PASS | Integrated browser, 2026-12-01 |
-| T-09 | deployed-site | Verify the supplied public HTTPS URL and hosted assets using a fresh browser page and direct checks. | Public URL responds over HTTPS and serves the tested page consistently. | A fresh integrated-browser page returned HTTP 200 and rendered the site; CSS, JavaScript and all three locale JSON files returned 200. PowerShell and web-fetch instead returned an InfinityFree DNS error page for the same host, so consistent public reachability is not confirmed. | FAIL | Integrated browser, PowerShell and web-fetch, 2026-12-01 |
+| T-09 | deployed-site | Verify the supplied public HTTPS URL and hosted assets using a fresh browser page and direct checks. | Public URL responds over HTTPS and serves the tested page consistently. | A fresh integrated-browser page rendered the site and its CSS, JavaScript and locale JSON resources. The hosted `app.js` did not contain the request-generation fix now present in the local source. PowerShell and web-fetch instead returned an InfinityFree DNS error page for the same host, so cross-client availability is not confirmed. | FAIL | Integrated browser, PowerShell and web-fetch, 2026-12-01 |
 | T-10 | privacy | Search site files for the supplied student ID and private contact data. | No student ID or personal e-mail is present in `site/`. | `test_private_identifiers_are_not_in_site_source` passed; no ID or mailto link found. | PASS | Local Python 3, 2026-12-01 |
 | T-11 | metadata | Check UTF-8, document title and page description setup. | Valid UTF-8 declaration, title and translated metadata keys exist. | `test_document_declares_utf8_and_title` and locale metadata checks passed. | PASS | Local Python 3, 2026-12-01 |
 | T-12 | translations | Compare required locale keys and required controls across JSON files. | kk, ru and en dictionaries have matching required keys. | `test_locale_dictionaries_have_matching_keys` and translation-content test passed. | PASS | Local Python 3, 2026-12-01 |
-| T-13 | responsive layout | Inspect CSS breakpoints and mobile width constraints. | A mobile media rule and 320 px minimum are defined. | `@media (max-width: 720px)` and `min-width: 320px` found; this is source inspection, not a 320 px visual test. | PASS | Local Python 3, 2026-12-01 |
+| T-13 | responsive layout | Inspect CSS breakpoint and check for a fixed minimum width that could force overflow. | A mobile media rule is present and the body does not force a 320 px minimum width. | `@media (max-width: 720px)` is present; the fixed `body` minimum width was removed after the public narrow-width check showed overflow. This is source inspection, not proof of deployed behavior. | PASS | Local source inspection, 2026-12-01 |
 | T-14 | error handling | Intercept the English locale JSON request with HTTP 503. | Show an accessible failure message and log the HTTP error. | Browser showed the translated alert; console recorded HTTP 503 and locale failure. | PASS | Integrated browser, 2026-12-01 |
 | T-15 | accessibility | Search HTML for images and confirm no unlabeled image is shipped. | Every image has useful alt text, or no images are used. | No image elements or image assets are used. | PASS | Local Python 3, 2026-12-01 |
+| T-16 | language switching | Delay locale requests so kk and ru finish after a later en selection, starting from `#contact`. | The final selected locale and URL agree, and the section fragment remains. | With responses delayed 250 ms (kk), 150 ms (ru) and 10 ms (en), the final document was English, the URL had `?lang=en#contact`, and the fragment remained `#contact`. | PASS | Local HTTP, integrated browser, 2026-12-01 |
+| T-17 | responsive layout | At the nearest measurable CSS widths below and above 320 px, load kk, ru and en and compare document `scrollWidth` with `clientWidth`. | No horizontal document overflow in each tested locale. | At CSS widths 319 and 321 px, all three locales had `scrollWidth=clientWidth`; no overflow was measured in the local, cache-busted CSS version. A separate public-site run failed T-03 before the CSS fix. | PASS | Local HTTP, integrated browser, 2026-12-01 |
 
 ### 7.3 Automated checks
 
@@ -314,13 +316,13 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.561s` / `OK` |
-| TSIS checker | 26 assignment structure checks | Final CP4 run: `19 PASS · 7 FAIL · 0 ERROR`; the declaration records this run. |
+| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.575s` / `OK` |
+| TSIS checker | 26 assignment structure checks | Latest run: `23 PASS · 3 FAIL · 0 ERROR`; the remaining checker failures are recorded in §9.3 and `submission.yml`. |
 
 ```text
 ..............
 ----------------------------------------------------------------------
-Ran 14 tests in 0.561s
+Ran 14 tests in 0.575s
 
 OK
 ```
@@ -363,20 +365,24 @@ What the assistant received, instead of a vague prompt.
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+The exact prompt sent to the independent code-review agent:
 
 ```text
-Not sent. No independent reviewer agent was used, so an exact reviewer prompt and agent findings cannot be reported.
+Perform an independent, read-only review of the current TSIS-01 site implementation against the documented functional/nonfunctional requirements and maintainability, security, accessibility, and responsive behavior. Review only C:\Users\yar\Desktop\se\se-practice\tsis-01\site\ and its directly related tests. Report each concrete finding with severity, file path/line, requirement or criterion, reproduction/evidence, and a suggested fix; if none, state none. Do not edit files. Stop after the review.
 ```
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+Provisional assistant assessment; the student must verify and confirm these decisions before
+submission. At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Independent agent review | not performed | No reviewer exchange was provided; I will not invent accepted, corrected or rejected suggestions. | No review evidence. |
+| 1 | Guard against out-of-order locale responses. | accepted | Added a monotonically increasing request ID; stale responses and errors no longer replace the latest selection. | `site/app.js`; delayed-response browser test T-16 passed locally. |
+| 2 | Measure actual overflow at a narrow viewport instead of relying only on CSS-string checks. | accepted | The public narrow-width check exposed horizontal overflow caused by the fixed body minimum width; that width was removed and the source-level contract test updated. | `site/styles.css`, `tests/test_site.py`; public T-03 records the deployed failure. |
+| 3 | Remove the fixed body minimum width after reproducing the narrow-layout overflow. | accepted | The rule forced the document wider than the available viewport. Removing it let the layout shrink to the available width in the local browser. | `site/styles.css`; local T-17 passed for all three locales at 319 and 321 CSS px. |
+| 4 | Test the responsive layout in every locale at exactly 320 CSS px. | corrected | Browser scale (device pixel ratio 0.8) prevents an exact 320 CSS-pixel setting here. The test was adapted to the closest measurable widths, 319 and 321 px, and the hosted 321 px failure remains explicit. | Local T-17 and deployed T-03. |
+| 5 | Use `AbortController` to cancel superseded locale requests. | rejected | Request cancellation is not needed to prevent stale content: the request-generation guard fixes the observable race without introducing cancellation lifecycle behavior. | T-16 confirms the selected locale wins under reversed response timing. |
 
 ---
 
@@ -387,11 +393,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | `https://tsis.free.nf/?lang=ru` (supplied by the owner; integrated-browser page and assets returned 200) |
-| Final commit | 690ffbe (final site source; close-out docs do not change the site) |
+| Final commit | 690ffbe (tagged/deployed version; latest local site fixes are not deployed) |
 | Release tag | `tsis-01-release` (tagged to the final site-source commit) |
 | Launch date | 2026-12-01 (first date the supplied URL was verified in the integrated browser; actual upload date was not provided) |
 | Hosting limitations | The owner supplied an InfinityFree URL, but hosting-control-panel access is unavailable here. Direct PowerShell and web-fetch requests returned an InfinityFree DNS error page while the integrated browser served the page and assets. |
-| Known limitations | Cross-client public reachability remains unresolved. Browser viewport emulation was inconsistent, so there is no reliable 320 px check or valid hosted mobile screenshot; the invalid mobile capture was excluded. No independent reviewer or second-person user test was supplied; translation review and the student-authored reflection still require the owner's input. |
+| Known limitations | Cross-client public reachability remains unresolved. The deployed narrow-width screenshot records horizontal overflow; the latest local CSS/JavaScript fixes have not been uploaded or rechecked. A reliable 320 px CSS viewport, translation review and the student-authored reflection remain outstanding. No second-person user test was supplied. |
 
 ### 9.2 Checks on the deployed site
 
@@ -403,7 +409,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | Every navigation path | PASS | The Home and Contact anchors worked; switching language preserved `#contact`. |
 | Every asset (images, fonts, styles) | PASS | CSS, JavaScript and kk/ru/en locale JSON returned HTTP 200; no image, font or third-party assets are used. |
 | Every form | PASS | The site has no forms or form endpoints. |
-| Mobile layout | FAIL | Browser viewport emulation returned inconsistent `innerWidth` values (400 and 1281) for a requested 320 px viewport; no reliable hosted 320 px check was possible. |
+| Mobile layout | FAIL | The deployed version measured `clientWidth=302` and `scrollWidth=320` at a 321 px CSS viewport. After removing the fixed body minimum width, the local version measured no overflow at 319 and 321 px in kk, ru and en; this fix has not been deployed. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -411,10 +417,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No valid hosted mobile screenshot could be captured: viewport emulation did not reliably change the page width. The invalid `launch-mobile.png` was excluded; a real mobile-width capture is still needed. |
-| A1 | Only one implementation prompt exists in this work log; six complete phase-specific exchanges were not provided. |
+| A1 | Two exchanges (implementation and review) are recorded; the planning, testing, debugging and refactoring exchanges were not captured. |
 | L11 | No second person tested the site; a human test and correction record are missing. |
-| L13 | No separate reviewer agent was used; only a not-sent status is recorded, not review findings. |
 | L15 | The required 400-600-word reflection must be written by the student; it is not generated here. |
 
 ---

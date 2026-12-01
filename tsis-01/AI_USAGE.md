@@ -7,7 +7,7 @@ submission declarations.
 | Tool / platform | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
 | Copilot SDK in VS Code | Model not displayed; account plan/free-token status not confirmed | Requirements draft, static first implementation, translation draft, test planning and code cleanup | `report.md`, `site/`, `design/`, `tests/test_site.py`, `ai-evidence.md`, `submission.yml`, this file |
-| Independent reviewing agent | Not used | Required agentic review remains outstanding | None |
+| Independent reviewing agent | Copilot SDK code-review agent; model not displayed | Read-only review of requirements, security, accessibility, maintainability and responsive behavior; owner verification remains required | `site/app.js`, `tests/test_site.py` |
 
 **I used only free plans and free tokens; I bought no subscription, host or domain:** no (not confirmed; do not claim until verified)
 
@@ -19,13 +19,13 @@ submission declarations.
 
 **I reviewed every translation myself; automated translation only assisted:** no; owner review is outstanding.
 
-**Every important finding of the agentic review was verified by me before I acted on it:** no separate reviewing agent was used.
+**Every important finding of the agentic review was verified by me before I acted on it:** no; a reviewer agent was used, but the student must independently verify and judge its findings.
 
 **The requirements, the privacy decisions, the design decisions, the test verdicts, the review
 decisions and the reflection are my own judgement, written by me:** no; these materials are AI-assisted drafts and require the student's own review. The reflection is intentionally not written here.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** no; only one implementation exchange is recorded, and the student must review the test observations before submission.
+was observed:** no; two exchanges are recorded, other required phases are missing, and the student must review the test observations before submission.
 
 **No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes; there are no credentials.
 

@@ -36,26 +36,26 @@ counts:                         # the checker prints these under --json "measure
   nonfunctional_requirements: 6
   user_stories: 6
   acceptance_criteria: 6
-  tests: 15
-  tests_passed: 13
-  exchanges: 1
+  tests: 17
+  tests_passed: 15
+  exchanges: 2
 
 checker:                        # from your LAST run of python tests/check_tsis.py
-  pass: 21
-  fail: 5
+  pass: 23
+  fail: 3
   error: 0
-  commit: e071d8d
+  commit: 0e46b41
                                 # (normally the commit just before you commit this file — that is fine)
-  known_fails: [E1, A1, L11, L13, L15]
+  known_fails: [A1, L11, L15]
 
 review_findings:
   # Three or more. One line each, and each one names what it is about: a requirement (FR-01,
   # NFR-01), a story (US-01), a criterion (AC-01), a test (T-01), or a file.
   # Worthless:        "The agent found some accessibility problems"
   # Worth everything: "NFR-03: site/index.html had 4 images without alt; axe flagged them, fixed in a1b2c3d - accepted"
-  - "site/app.js: CP3 contained unused pageUrl; removed during CP4 self-review."
-  - "site/app.js: unsupported ?lang values were silent; CP4 added an accessible fallback notice."
-  - "site/app.js: replaced Object.hasOwn with hasOwnProperty.call for broader browser compatibility."
+  - "FR-02: site/app.js could render stale translations after rapid language changes; added a request-generation guard and verified reversed response timing in T-16."
+  - "AC-04: the static breakpoint test did not detect the deployed narrow-width overflow; removed the fixed body minimum width and tested the local page in three locales at 319 and 321 CSS px."
+  - "FR-03: the review offered AbortController cancellation or request sequencing; rejected cancellation in favor of a generation guard, verified by T-16."
 
 honesty:
   free_plans_only: no
