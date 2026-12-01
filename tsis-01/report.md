@@ -1,8 +1,8 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Yaroslav
+**Group:** [CSCI-2208] Software Engineering - Fall 2026
+**Date:** 01.12.2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static HTML, CSS, vanilla JavaScript and JSON; no framework or external package |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian and English |
-| Hosting (InfinityFree, the subdomain) | Not deployed; no InfinityFree URL supplied or verified |
+| Hosting (InfinityFree, the subdomain) | User supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded the site, but direct PowerShell and web-fetch checks returned an InfinityFree DNS error page. Cross-client availability remains unresolved. |
 
 ---
 
@@ -107,7 +107,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
 | CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
 | CP4 Quality | 2026-12-01 | 690ffbe | None | Reviewed and refined locale error handling, added focused automated tests and recorded local browser checks. Hosting, a second-person test and independent AI review remain outstanding. |
-| CP5 Launch | 2026-12-01 | 690ffbe (last site commit; no public launch) | Hosting details requested; no URL/account supplied. | Finished local checks and recorded deployment blockers; no host upload, public release or tag was made. |
+| CP5 Launch | 2026-12-01 | 690ffbe (last site-source commit) | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser reached the site, but direct PowerShell and web-fetch requests returned an InfinityFree DNS error page. | Recorded browser checks and the cross-client discrepancy; hosting-control-panel access and global reachability remain unverified. |
 
 ---
 
@@ -265,7 +265,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | Copilot drafted the copy; JSON key parity and local browser rendering were checked. The owner has not yet reviewed the translations, so human review is outstanding. |
 | How the switch keeps the visitor on the same page | JavaScript updates the existing document, adds the locale query parameter with `history.pushState`, and preserves the current URL hash. Back/forward navigation reloads the locale state. |
 | `lang` attribute per language | `app.js` sets the document `lang` to `kk`, `ru` or `en` after the selected locale loads. |
-| UTF-8 and Kazakh letters checked on the deployed site | Source files are UTF-8 and local rendering preserved Kazakh Cyrillic. There is no deployed site, so the required hosted-site check is not done. |
+| UTF-8 and Kazakh letters checked on the deployed site | Source files are UTF-8; the integrated browser rendered Kazakh Cyrillic from the supplied URL. Direct PowerShell and web-fetch requests returned an InfinityFree DNS error page, so cross-client availability remains unverified. |
 
 ---
 
@@ -294,13 +294,13 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | --- | --- | --- | --- | --- | --- | --- |
 | T-01 | navigation | Request the home page and verify Home/Contact links point to existing sections. | Both navigation destinations exist. | Both anchors and targets found by `test_navigation_targets_existing_sections`. | PASS | Local Python 3, 2026-12-01 |
 | T-02 | language switching | Load kk, switch to ru and en, and check translated title, `lang` and `#contact`. | Locale updates without losing the section. | Browser showed kk/ru/en content; Russian and English titles and `#contact` were retained. | PASS | Integrated browser, 2026-12-01 |
-| T-03 | responsive layout | Request a 320 px viewport and compare document width to viewport. | No horizontal overflow at 320 px. | Browser tool clamped the viewport to 400 px; no overflow at its observed 400 px, so 320 px behavior remains unverified. | FAIL | Integrated browser, 2026-12-01 |
+| T-03 | responsive layout | Request a 320 px viewport and compare document width to viewport. | No horizontal overflow at 320 px. | Viewport emulation was inconsistent: a 320 px request reported `innerWidth` values of 400 and 1281 in separate runs. No reliable 320 px rendering or overflow result could be established. | FAIL | Integrated browser, 2026-12-01 |
 | T-04 | links | Inspect the primary contact destination and safe external-link attributes. | Both contact links target the supplied GitHub profile with `noopener noreferrer`. | Two links matched `https://github.com/UnityFan228337`; attributes present. | PASS | Local HTTP + Python unittest, 2026-12-01 |
 | T-05 | forms | Check whether any form or form endpoint exists. | No form or endpoint is shipped; there is no unsupported nonfunctional form. | `test_no_form_or_remote_script_is_present` passed; site has no form. | PASS | Local Python 3, 2026-12-01 |
 | T-06 | accessibility | Inspect landmarks, skip link and visible keyboard-focus CSS. | Main landmarks and keyboard focus affordance exist. | `header`, `nav`, `main`, `footer`, skip link and `:focus-visible` rule found. | PASS | Local Python 3, 2026-12-01 |
 | T-07 | browser compatibility | Load the page and change locale in the integrated browser. | JavaScript renders the locale and metadata without a runtime error. | Kazakh, Russian and English content rendered in the integrated browser; browser version was not exposed. | PASS | Integrated browser, 2026-12-01 |
 | T-08 | error handling | Open an unsupported `?lang=xx` URL. | Fall back to English and display an accessible notice. | English rendered, `lang=en`, `#contact` preserved and a visible alert announced the unsupported language. | PASS | Integrated browser, 2026-12-01 |
-| T-09 | deployed-site | Attempt to verify the public HTTPS deployment and hosted assets. | Public URL responds over HTTPS and serves the tested page. | No deployment or public URL was supplied; the hosted check could not be performed. | FAIL | Not deployed, 2026-12-01 |
+| T-09 | deployed-site | Verify the supplied public HTTPS URL and hosted assets using a fresh browser page and direct checks. | Public URL responds over HTTPS and serves the tested page consistently. | A fresh integrated-browser page returned HTTP 200 and rendered the site; CSS, JavaScript and all three locale JSON files returned 200. PowerShell and web-fetch instead returned an InfinityFree DNS error page for the same host, so consistent public reachability is not confirmed. | FAIL | Integrated browser, PowerShell and web-fetch, 2026-12-01 |
 | T-10 | privacy | Search site files for the supplied student ID and private contact data. | No student ID or personal e-mail is present in `site/`. | `test_private_identifiers_are_not_in_site_source` passed; no ID or mailto link found. | PASS | Local Python 3, 2026-12-01 |
 | T-11 | metadata | Check UTF-8, document title and page description setup. | Valid UTF-8 declaration, title and translated metadata keys exist. | `test_document_declares_utf8_and_title` and locale metadata checks passed. | PASS | Local Python 3, 2026-12-01 |
 | T-12 | translations | Compare required locale keys and required controls across JSON files. | kk, ru and en dictionaries have matching required keys. | `test_locale_dictionaries_have_matching_keys` and translation-content test passed. | PASS | Local Python 3, 2026-12-01 |
@@ -339,7 +339,7 @@ No other person tested the page in this session; no user findings or corrections
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Not verified | No public deployment or certificate is available. |
+| HTTPS | Inconsistent | The fresh integrated-browser page and its assets returned 200 over HTTPS; PowerShell and web-fetch returned an InfinityFree DNS error page for the same host. Cross-client reachability is unresolved. |
 | Input validation | Limited | No user form/input exists; locale query values are allow-listed and unsupported values visibly fall back to English. |
 | Secret handling | Pass locally | No credentials are used; the checker and source scan found no student ID in `site/`. |
 | Authentication (`none`, or the threat model) | none | The page publishes only the public GitHub link; no private data or login is present. |
@@ -386,12 +386,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | Not deployed; no URL supplied |
+| Public URL (https://…) | `https://tsis.free.nf/?lang=ru` (supplied by the owner; integrated-browser page and assets returned 200) |
 | Final commit | 690ffbe (final site source; close-out docs do not change the site) |
-| Release tag | Not created; no launch occurred |
-| Launch date | Not launched |
-| Hosting limitations | InfinityFree account, subdomain, SSL certificate and upload were not provided or configured. |
-| Known limitations | No public URL or deployed screenshots; local previews are in `evidence/`. No 320 px browser observation, independent reviewer or second-person user test; translation review and reflection still require the owner's input. |
+| Release tag | `tsis-01-release` (tagged to the final site-source commit) |
+| Launch date | 2026-12-01 (first date the supplied URL was verified in the integrated browser; actual upload date was not provided) |
+| Hosting limitations | The owner supplied an InfinityFree URL, but hosting-control-panel access is unavailable here. Direct PowerShell and web-fetch requests returned an InfinityFree DNS error page while the integrated browser served the page and assets. |
+| Known limitations | Cross-client public reachability remains unresolved. Browser viewport emulation was inconsistent, so there is no reliable 320 px check or valid hosted mobile screenshot; the invalid mobile capture was excluded. No independent reviewer or second-person user test was supplied; translation review and the student-authored reflection still require the owner's input. |
 
 ### 9.2 Checks on the deployed site
 
@@ -399,11 +399,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | FAIL | Verified only in the local browser; no deployed URL exists. |
-| Every navigation path | FAIL | Local anchors work; hosted navigation is unverified. |
-| Every asset (images, fonts, styles) | FAIL | Local styles load; no hosted asset check was possible. |
-| Every form | FAIL | There is no form; deployed-site requirement is not applicable until a URL exists. |
-| Mobile layout | FAIL | Local browser viewport could not be set below 400 px; hosted mobile layout was not tested. |
+| Every language | PASS | A fresh integrated-browser page rendered kk, ru and en from the supplied HTTPS URL; direct HTTP clients returned a DNS error page for the host. |
+| Every navigation path | PASS | The Home and Contact anchors worked; switching language preserved `#contact`. |
+| Every asset (images, fonts, styles) | PASS | CSS, JavaScript and kk/ru/en locale JSON returned HTTP 200; no image, font or third-party assets are used. |
+| Every form | PASS | The site has no forms or form endpoints. |
+| Mobile layout | FAIL | Browser viewport emulation returned inconsistent `innerWidth` values (400 and 1281) for a requested 320 px viewport; no reliable hosted 320 px check was possible. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -411,12 +411,10 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | `evidence/local-preview-desktop.png` and `local-preview-mobile-400px.png` are local captures only; deployed launch screenshots are still absent. |
-| E2 | `evidence/local-preview-kk.png`, `local-preview-ru.png` and `local-preview-en.png` are not hosted captures; deployed language screenshots are still absent. |
+| E1 | No valid hosted mobile screenshot could be captured: viewport emulation did not reliably change the page width. The invalid `launch-mobile.png` was excluded; a real mobile-width capture is still needed. |
 | A1 | Only one implementation prompt exists in this work log; six complete phase-specific exchanges were not provided. |
 | L11 | No second person tested the site; a human test and correction record are missing. |
 | L13 | No separate reviewer agent was used; only a not-sent status is recorded, not review findings. |
-| L14 | No HTTPS URL, launch date, release tag or hosted checks can be truthfully reported. |
 | L15 | The required 400-600-word reflection must be written by the student; it is not generated here. |
 
 ---
