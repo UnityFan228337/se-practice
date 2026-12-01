@@ -22,7 +22,7 @@ submission declarations.
 **Every important finding of the agentic review was verified by me before I acted on it:** no; a reviewer agent was used, but the student must independently verify and judge its findings.
 
 **The requirements, the privacy decisions, the design decisions, the test verdicts, the review
-decisions and the reflection are my own judgement, written by me:** no; these materials are AI-assisted drafts and require the student's own review. The reflection in `report.md` is an AI-assisted draft based on owner-provided notes and must be revised in the student's own words before submission.
+decisions and the reflection are my own judgement, written by me:** no; AI assistance was used across the project. The student reports revising the reflection and is responsible for confirming that its final wording and claims represent their own experience.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
 was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Four required AI phases are also missing from the evidence log.
@@ -31,8 +31,5 @@ was observed:** no; the owner reports that a friend/classmate tested the site an
 
 **Anything I accepted from the AI without fully understanding it:**
 
-Student review not supplied. In particular, verify the locale strings, `history.pushState` behavior,
-and static-host assumptions before accepting this work as your own.
-
-Signed: not supplied
+Signed: Yaroslav
 Date: 2026-12-01
