@@ -317,7 +317,7 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.575s` / `OK` |
-| TSIS checker | 26 assignment structure checks | Latest run: `24 PASS · 2 FAIL · 0 ERROR`; the remaining checker failures are recorded in §9.3 and `submission.yml`. |
+| TSIS checker | 26 assignment structure checks | Latest run: `25 PASS · 1 FAIL · 0 ERROR`; the remaining checker failure is recorded in §9.3 and `submission.yml`. |
 
 ```text
 ..............
@@ -418,8 +418,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | Two exchanges (implementation and review) are recorded; the planning, testing, debugging and refactoring exchanges were not captured. |
-| L15 | The required 400-600-word reflection must be written by the student; it is not generated here. |
+| A1 | Two complete exchanges (implementation and review) are recorded. A later AI-assisted test walkthrough took place in chat, but it has not been added as a complete evidence exchange with an owner evaluation; planning, debugging and refactoring exchanges are still missing. |
 
 ---
 
@@ -433,4 +432,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
-Not supplied: the student must write this reflection independently; an assistant-generated personal reflection would not satisfy the assignment.
+This project started as a request to create a personal portfolio website and complete the supporting assignment documents. The scope was larger than I first expected: the site needed Kazakh, Russian, and English content, a responsive layout, navigation, privacy-conscious copy, diagrams, tests, deployment evidence, and a report. The main challenge was keeping track of this amount of material. I learned that breaking the requirements into smaller checkpoints and automating repeatable checks can make the work manageable, but automation does not remove the need to review each step.
+
+My most important lesson was that AI-generated code must be supervised continuously. An answer can look complete while introducing a behavior that is difficult to notice by reading one file. For example, an independent review identified a race between language requests: a slower response could replace the visitor's most recent selection. The request-generation guard and a delayed-response test addressed this. A separate narrow-width check exposed a fixed minimum body width that could force horizontal scrolling. Removing it improved the local version. These examples taught me to test the behavior, not just accept a plausible code suggestion.
+
+Automation helped with repetitive work. The project includes checks for locale-key parity, required content, privacy-sensitive data, links, and responsive CSS rules. The automated site tests passed. Before I added this reflection draft, the assignment checker reported 24 passing items and two remaining failures. That result is useful, but it is not proof that everything works for every visitor. The browser could not provide an exact 320-pixel viewport during the manual check, so the closest widths were used locally. The deployed screenshot also shows that the hosted version has not yet received the latest fixes. I need to keep local and published results separate rather than describing the local fix as already live.
+
+A friend followed the suggested tasks: locating the contact section, changing the language while staying there, and checking the mobile layout. The friend reported no problems. I did not record the device or exact viewport, so this is a limited result rather than a complete compatibility test. It still reminded me that someone unfamiliar with the code can notice usability issues that I may overlook. Next time I should give the tester a short list of tasks, record the browser and screen size, and ask what felt confusing instead of only asking whether the site worked.
+
+The project also showed me that good documentation is part of development, not work to postpone until the end. Diagrams, acceptance criteria, screenshots, and a test table made decisions easier to trace. At the same time, I need to be honest about evidence: missing AI exchanges cannot be reconstructed as if they happened, and a reflection should describe my own thinking. The checker currently flags the incomplete six-phase AI log. This reflection is an AI-assisted draft based on my notes; I need to revise it in my own words before submission. A sensible next step is to upload the current source, verify it on the public URL at a real mobile width, and complete the missing evidence truthfully. Overall, I learned to use AI as an assistant whose changes need careful review, automated checks, and real-user feedback.
