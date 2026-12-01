@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | |
-| Hosting (InfinityFree, the subdomain) | |
+| Vibe-coding platform and plan (`free` and its name) | VS Code with Copilot SDK; the account plan/free-token status has not been confirmed. No paid plan was knowingly used for this work. |
+| Assistant (tool) | Copilot SDK in VS Code |
+| Exact model (with its version, or `not displayed`) | not displayed |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static HTML, CSS, vanilla JavaScript and JSON; no framework or external package |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian and English |
+| Hosting (InfinityFree, the subdomain) | Not deployed; no InfinityFree URL supplied or verified |
 
 ---
 
@@ -28,12 +28,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Target audience | |
-| User goals | |
-| Scope | |
-| Constraints | |
-| Risks | |
-| Exclusions | |
+| Target audience | Visitors who open the owner's public GitHub profile from a compact multilingual landing page |
+| User goals | Find the supplied public GitHub account; switch language without losing the current page; understand what personal details are intentionally omitted |
+| Scope | One static, responsive, three-language portfolio landing page; no biographical claims beyond the supplied GitHub username |
+| Constraints | No personal biography or project facts were supplied; no paid services or dependencies; deployment and live-host checks require the owner's account and action |
+| Risks | Empty portfolio may be uninformative; stale locale links; inaccessible controls; broken outbound link; fabricated deployment or test evidence |
+| Exclusions | Student ID, address, phone, grades, documents, unverified education/achievements, authentication, contact form, analytics and third-party assets |
 
 ### 2.2 Requirements
 
@@ -41,26 +41,26 @@ At least 8 functional requirements:
 
 | ID | Functional requirement |
 | --- | --- |
-| FR-01 | |
-| FR-02 | |
-| FR-03 | |
-| FR-04 | |
-| FR-05 | |
-| FR-06 | |
-| FR-07 | |
-| FR-08 | |
+| FR-01 | The landing page shall provide the same core content in Kazakh, Russian and English. |
+| FR-02 | Visitors shall be able to switch among all three languages using a visible language control. |
+| FR-03 | Changing language shall preserve the current URL fragment/section where possible. |
+| FR-04 | The page shall expose the owner's supplied GitHub profile as the sole contact route. |
+| FR-05 | Each language shall have translated navigation labels and section headings. |
+| FR-06 | Each language shall have translated button/control labels and metadata. |
+| FR-07 | The page shall state that personal biography and project claims are omitted until verified. |
+| FR-08 | The layout shall adapt to narrow mobile and wide desktop viewports without horizontal page scrolling. |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility,
 privacy, security, performance, maintainability: all seven covered between them.
 
 | ID | Quality | Non-functional requirement (measurable) |
 | --- | --- | --- |
-| NFR-01 | | |
-| NFR-02 | | |
-| NFR-03 | | |
-| NFR-04 | | |
-| NFR-05 | | |
-| NFR-06 | | |
+| NFR-01 | Responsiveness | At widths from 320 px to 1440 px, content and controls shall remain readable and require no horizontal page scrolling. |
+| NFR-02 | Usability | A visitor shall be able to reach the GitHub contact link and language selector from the page's primary navigation. |
+| NFR-03 | Accessibility | All interactive controls shall have accessible names, visible keyboard focus and semantic landmarks. |
+| NFR-04 | Privacy | The released site shall contain no student ID, phone number, home address, grades or personal documents. |
+| NFR-05 | Security | The static site shall contain no credentials, form endpoint, tracking script or executable third-party dependency. |
+| NFR-06 | Performance, maintainability | The page shall use no runtime framework and keep translated copy separate from layout in three locale data files. |
 
 ### 2.3 User stories and acceptance criteria
 
@@ -68,23 +68,23 @@ At least 6 stories:
 
 | ID | As a … I want … so that … |
 | --- | --- |
-| US-01 | |
-| US-02 | |
-| US-03 | |
-| US-04 | |
-| US-05 | |
-| US-06 | |
+| US-01 | As a visitor, I want to read the landing page in Kazakh, Russian or English so that I can understand it in my preferred language. |
+| US-02 | As a visitor, I want to switch language without losing my place so that I can compare translations in context. |
+| US-03 | As a visitor, I want a direct public GitHub link so that I can view the owner's public work. |
+| US-04 | As a mobile visitor, I want the content to fit my screen so that I can read it without horizontal scrolling. |
+| US-05 | As a privacy-conscious visitor, I want clear disclosure of omitted personal information so that I do not mistake missing details for verified claims. |
+| US-06 | As a keyboard user, I want named, focusable controls so that I can navigate and change language without a pointer. |
 
 At least one criterion per story, in Given / When / Then:
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | | | |
-| AC-02 | US-02 | | | |
-| AC-03 | US-03 | | | |
-| AC-04 | US-04 | | | |
-| AC-05 | US-05 | | | |
-| AC-06 | US-06 | | | |
+| AC-01 | US-01 | The page is loaded with a supported locale | The visitor selects kk, ru or en | Page content, title and `lang` attribute match the selected language. |
+| AC-02 | US-02 | The visitor is viewing a section with a URL fragment | The visitor selects another language | The language changes and the same fragment remains in the URL. |
+| AC-03 | US-03 | The landing page is open | The visitor activates the GitHub contact link | The supplied `UnityFan228337` profile opens at `https://github.com/UnityFan228337`. |
+| AC-04 | US-04 | The page is open at a 320 px viewport | The visitor scrolls through every section | No horizontal document overflow occurs and text remains visible. |
+| AC-05 | US-05 | The page is open in any supported language | The visitor reads the privacy/portfolio note | The page explicitly says biography/project claims are omitted pending verified details. |
+| AC-06 | US-06 | The page is open using a keyboard | The visitor tabs to and activates language controls and links | Each control receives visible focus and can be activated using the keyboard. |
 
 ### 2.4 Backlog
 
@@ -92,9 +92,9 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| Locale and responsive shell | US-01, US-04 / FR-01, FR-08 | must | 1 | Planned |
+| Language persistence, navigation and accessibility | US-02, US-06 / FR-02, FR-03, FR-05, FR-06 | must | 2 | Planned |
+| Verified GitHub contact and privacy copy | US-03, US-05 / FR-04, FR-07 | should | 2 | Planned |
 
 ### 2.5 Checkpoints
 
@@ -103,7 +103,7 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
+| CP1 Requirements | 2026-12-01 | Recorded in the first checkpoint commit; hash to be added at CP2 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
 | CP2 Design | | | | |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
