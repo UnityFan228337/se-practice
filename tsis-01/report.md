@@ -104,8 +104,8 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-01 | b9a1212 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
-| CP2 Design | 2026-12-01 | Recorded in the design checkpoint commit; hash to be added at CP3 | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
-| CP3 Prototype | | | | |
+| CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
+| CP3 Prototype | 2026-12-01 | Recorded in the prototype checkpoint commit; hash to be added at CP4 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -213,12 +213,12 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** (to be recorded after the prototype checkpoint commit)
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Create a complete, small static personal-portfolio landing page for the public GitHub account UnityFan228337. Use semantic HTML, responsive CSS, vanilla JavaScript and separate kk, ru and en JSON files. Include accessible same-page navigation, a language switch that preserves the current section, translated page title/metadata, a privacy note, and one GitHub contact link. Do not invent biography, education, projects, achievements, photos, email, phone, address or any other personal facts. Use no framework, tracking, credentials, form or external assets. Include run/deploy guidance and repository-specific agent instructions.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -228,11 +228,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | No generated prototype code was removed in the initial-output commit; review was deferred to CP4. |
+| Placeholder text | No Lorem ipsum or fictional name was added; biography/project sections explicitly disclose that verified details were not supplied. |
+| Fabricated claims | No education, achievement or project facts; only the user-supplied public GitHub username is shown. |
+| Exposed secrets | No credentials are included; student ID is not in `site/`. |
+| Unnecessary packages | None; the site uses browser-native HTML/CSS/JavaScript and JSON only. |
 
 ---
 
