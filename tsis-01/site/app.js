@@ -7,6 +7,7 @@ const languageErrors = {
 
 const languageLinks = [...document.querySelectorAll("[data-locale]")];
 const status = document.querySelector("#language-status");
+let localeRequestId = 0;
 
 function requestedLocale() {
   const value = new URL(window.location.href).searchParams.get("lang");
@@ -39,21 +40,25 @@ function applyLocale(locale, messages) {
   }
 }
 
-async function loadLocale(locale) {
-  status.textContent = "";
+async function loadLocale(locale, requestId) {
   const response = await fetch(`locales/${locale}.json`);
   if (!response.ok) {
     throw new Error(`Locale request failed with HTTP ${response.status}`);
   }
   const messages = await response.json();
+  if (requestId !== localeRequestId) {
+    return null;
+  }
   applyLocale(locale, messages);
   return messages;
 }
 
 async function selectLocale(locale, updateHistory, unsupported = false) {
+  const requestId = ++localeRequestId;
   if (!supportedLocales.includes(locale)) {
     locale = "en";
   }
+  status.textContent = "";
   if (updateHistory) {
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set("lang", locale);
@@ -61,11 +66,17 @@ async function selectLocale(locale, updateHistory, unsupported = false) {
   }
 
   try {
-    const messages = await loadLocale(locale);
-    if (unsupported) {
+    const messages = await loadLocale(locale, requestId);
+    if (requestId !== localeRequestId) {
+      return;
+    }
+    if (unsupported && messages) {
       status.textContent = messages.languageUnavailable;
     }
   } catch (error) {
+    if (requestId !== localeRequestId) {
+      return;
+    }
     console.error("Unable to load locale", error);
     status.textContent = languageErrors[locale];
   }

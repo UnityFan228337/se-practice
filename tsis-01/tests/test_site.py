@@ -88,7 +88,7 @@ class SiteContractTests(unittest.TestCase):
     def test_layout_has_mobile_breakpoint(self):
         css = (SITE / "styles.css").read_text(encoding="utf-8")
         self.assertIn("@media (max-width: 720px)", css)
-        self.assertIn("min-width: 320px", css)
+        self.assertNotRegex(css, r"(?m)^\s*min-width:\s*320px")
 
     def test_accessible_landmarks_and_skip_link_exist(self):
         html = self.get_text("/")
