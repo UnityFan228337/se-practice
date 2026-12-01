@@ -391,7 +391,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | Release tag | Not created; no launch occurred |
 | Launch date | Not launched |
 | Hosting limitations | InfinityFree account, subdomain, SSL certificate and upload were not provided or configured. |
-| Known limitations | No public URL, no hosted screenshots, no 320 px browser observation, no independent reviewer, no second-person user test, translation review and reflection still require the owner's input. |
+| Known limitations | No public URL or deployed screenshots; local previews are in `evidence/`. No 320 px browser observation, independent reviewer or second-person user test; translation review and reflection still require the owner's input. |
 
 ### 9.2 Checks on the deployed site
 
@@ -411,8 +411,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No public desktop/mobile launch screenshots exist because the site was not deployed. |
-| E2 | No per-language launch screenshots exist because the site was not deployed. |
+| E1 | `evidence/local-preview-desktop.png` and `local-preview-mobile-400px.png` are local captures only; deployed launch screenshots are still absent. |
+| E2 | `evidence/local-preview-kk.png`, `local-preview-ru.png` and `local-preview-en.png` are not hosted captures; deployed language screenshots are still absent. |
 | A1 | Only one implementation prompt exists in this work log; six complete phase-specific exchanges were not provided. |
 | L11 | No second person tested the site; a human test and correction record are missing. |
 | L13 | No separate reviewer agent was used; only a not-sent status is recorded, not review findings. |
