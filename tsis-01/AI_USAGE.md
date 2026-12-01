@@ -25,7 +25,7 @@ submission declarations.
 decisions and the reflection are my own judgement, written by me:** no; AI assistance was used across the project. The student reports revising the reflection and is responsible for confirming that its final wording and claims represent their own experience.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Four required AI phases are also missing from the evidence log.
+was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Four additional phase entries now include assistant-written evaluations where the owner did not provide a complete evaluation; the owner should confirm those assessments.
 
 **No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes; there are no credentials.
 

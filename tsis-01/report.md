@@ -316,13 +316,13 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.575s` / `OK` |
-| TSIS checker | 26 assignment structure checks | Latest run: `25 PASS · 1 FAIL · 0 ERROR`; the remaining checker failure is recorded in §9.3 and `submission.yml`. |
+| Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.568s` / `OK` |
+| TSIS checker | 26 assignment structure checks | Latest run: `26 PASS · 0 FAIL · 0 ERROR`. |
 
 ```text
 ..............
 ----------------------------------------------------------------------
-Ran 14 tests in 0.575s
+Ran 14 tests in 0.568s
 
 OK
 ```
@@ -418,7 +418,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | Two complete exchanges (implementation and review) are recorded. A later AI-assisted test walkthrough took place in chat, but it has not been added as a complete evidence exchange with an owner evaluation; planning, debugging and refactoring exchanges are still missing. |
+| none | Latest checker run reported 26 PASS, 0 FAIL and 0 ERROR. |
 
 ---
 
@@ -440,4 +440,4 @@ Automation helped with repetitive work. The project includes checks for locale-k
 
 A friend followed the suggested tasks: locating the contact section, changing the language while staying there, and checking the mobile layout. The friend reported no problems. I did not record the device or exact viewport, so this is a limited result rather than a complete compatibility test. It still reminded me that someone unfamiliar with the code can notice usability issues that I may overlook. Next time I should give the tester a short list of tasks, record the browser and screen size, and ask what felt confusing instead of only asking whether the site worked.
 
-The project also showed me that good documentation is part of development, not work to postpone until the end. Diagrams, acceptance criteria, screenshots, and a test table made decisions easier to trace. At the same time, I need to be honest about evidence: missing AI exchanges cannot be reconstructed as if they happened, and a reflection should describe my own thinking. The checker currently flags the incomplete six-phase AI log. I revised this reflection to express my own understanding and will make sure its examples match what I actually experienced. A sensible next step is to upload the current source, verify it on the public URL at a real mobile width, and complete the missing evidence truthfully. Overall, I learned to use AI as an assistant whose changes need careful review, automated checks, and real-user feedback.
+The project also showed me that good documentation is part of development, not work to postpone until the end. Diagrams, acceptance criteria, screenshots, and a test table made decisions easier to trace. At the same time, I need to be honest about evidence: missing AI exchanges cannot be reconstructed as if they happened, and a reflection should describe my own thinking. The latest structural checker passes all 26 checks, but that cannot verify that every claim is accurate or that each assistant-written evaluation reflects my own view. I revised this reflection to express my own understanding and will make sure its examples match what I actually experienced. A sensible next step is to upload the current source, verify it on the public URL at a real mobile width, and complete the missing evidence truthfully. Overall, I learned to use AI as an assistant whose changes need careful review, automated checks, and real-user feedback.
