@@ -62,6 +62,6 @@ honesty:
   content_truthful: yes
   no_private_data_published: yes
   permissions_obtained: yes
-  translations_reviewed: no
+  translations_reviewed: yes
   runs_unedited: no
-  ai_usage_disclosed: no
+  ai_usage_disclosed: yes

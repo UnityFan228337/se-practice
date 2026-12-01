@@ -121,8 +121,8 @@ language version exists (`n/a` for an image without text).
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
 | Intro and privacy copy | yes | yes | yes | Original copy drafted by Copilot for the owner; no personal bio supplied. | No third-party material; owner review is still required. |
-| Navigation labels | yes | yes | yes | Original locale strings in `site/locales/*.json`; project author. | Original project content; human translation review pending. |
-| Language controls and error messages | yes | yes | yes | Copilot-generated locale strings, stored with the project; project author. | No external translation service or third-party assets; owner review pending. |
+| Navigation labels | yes | yes | yes | Original locale strings in `site/locales/*.json`; project author. | Original project content; owner reports reviewing kk, ru and en with no issues identified. |
+| Language controls and error messages | yes | yes | yes | Copilot-generated locale strings, stored with the project; project author. | No external translation service or third-party assets; owner reports no issues, but no independent language review was performed. |
 | GitHub contact link | yes | yes | yes | Public username `UnityFan228337`, supplied by the owner; profile owner controls destination. | Link only; no profile content copied. |
 | Page title and description | yes | yes | yes | Original metadata in locale JSON files; drafted by Copilot. | No third-party material; owner review pending. |
 
@@ -262,7 +262,7 @@ first four each at least once. Use the columns of your three languages.
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | Copilot drafted the copy; JSON key parity and local browser rendering were checked. The owner has not yet reviewed the translations, so human review is outstanding. |
+| How I reviewed the translations (and which tools assisted) | Copilot drafted the copy; JSON key parity and local browser rendering were checked. The owner reports reviewing kk, ru and en and finding them acceptable; no specific corrections or independent language review were reported. |
 | How the switch keeps the visitor on the same page | JavaScript updates the existing document, adds the locale query parameter with `history.pushState`, and preserves the current URL hash. Back/forward navigation reloads the locale state. |
 | `lang` attribute per language | `app.js` sets the document `lang` to `kk`, `ru` or `en` after the selected locale loads. |
 | UTF-8 and Kazakh letters checked on the deployed site | Source files are UTF-8; the integrated browser rendered Kazakh Cyrillic from the supplied URL. Direct PowerShell and web-fetch requests returned an InfinityFree DNS error page, so cross-client availability remains unverified. |
@@ -395,9 +395,9 @@ submission. At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) a
 | Public URL (https://…) | `https://tsis.free.nf/?lang=ru` (supplied by the owner; integrated-browser page and assets returned 200) |
 | Final commit | 690ffbe (tagged/deployed version; latest local site fixes are not deployed) |
 | Release tag | `tsis-01-release` (tagged to the final site-source commit) |
-| Launch date | 2026-12-01 (first date the supplied URL was verified in the integrated browser; actual upload date was not provided) |
+| Launch date | 2026-12-01 (owner-confirmed first publication date; the URL was independently verified in the integrated browser on this date) |
 | Hosting limitations | The owner supplied an InfinityFree URL, but hosting-control-panel access is unavailable here. Direct PowerShell and web-fetch requests returned an InfinityFree DNS error page while the integrated browser served the page and assets. |
-| Known limitations | Cross-client public reachability remains unresolved. The deployed narrow-width screenshot records horizontal overflow; the latest local CSS/JavaScript fixes have not been uploaded or rechecked. A reliable 320 px CSS viewport, translation review and the student-authored reflection remain outstanding. No second-person user test was supplied. |
+| Known limitations | Cross-client public reachability remains unresolved. The deployed narrow-width screenshot records horizontal overflow; the latest local CSS/JavaScript fixes have not been uploaded or rechecked. A reliable exact 320 px CSS viewport, the student-authored reflection and a second-person user test remain outstanding. The owner reports reviewing the translations; no independent language review was performed. |
 
 ### 9.2 Checks on the deployed site
 
