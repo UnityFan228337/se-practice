@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-validate_submission.py - checks the shape of week-12/submission.yml. DO NOT EDIT.
+validate_submission.py - checks the shape of sis-06/submission.yml. DO NOT EDIT.
 
-    python tests/validate_submission.py                # from inside week-12/
+    python tests/validate_submission.py                # from inside sis-06/
     python tests/validate_submission.py --json         # machine-readable, for the grading pipeline
     python tests/validate_submission.py --file path/to/submission.yml
 
 It checks SHAPE, never QUALITY. A green run means the file can be read and graded, not that
-the work is good. It runs tests/check_comparison.py itself, so the numbers you declare are compared
+the work is good. It runs tests/check_sis.py itself, so the numbers you declare are compared
 with a real run, and the number of checks is never typed in by hand.
 
-Verdicts, same vocabulary as check_comparison.py:
+Verdicts, same vocabulary as check_sis.py:
     PASS   the field is present and well-formed
     FAIL   the field is present but wrong
     ERROR  the field is absent, or the checker could not be run to compare with
@@ -29,14 +29,13 @@ import re
 import subprocess
 import sys
 
-CHECKER = os.path.join("tests", "check_comparison.py")
+CHECKER = os.path.join("tests", "check_sis.py")
 
 STUDENT_ID = re.compile(r"^\d{2}[A-Za-z]\d{6}$")
 GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 SHORT_SHA = re.compile(r"^[0-9a-fA-F]{7,40}$")
-CHECK_ID = re.compile(r"^(?:A[1-3]|E[1-3]|L(?:[1-9]|1[0-2]))$")
-NAMES_SOMETHING = re.compile(r"\bT[1-8]\b|\b(?:SC|AC)\s?-?[1-6]\b|\bB[12]\b|"
-                             r"\b(?:invalid_time|past_time|too_long|room_blocked|overlap|available)\b|"
+CHECK_ID = re.compile(r"^(?:C[1-3]|E[12]|L(?:[1-9]|1[0-7]))$")
+NAMES_SOMETHING = re.compile(r"\bT\d{1,2}\b|\bAC\s?-?[1-6]\b|\bfinding\s*#?\d{1,2}\b|"
                              r"\b[\w/.-]+\.[A-Za-z]{1,5}\b", re.I)
 PLACEHOLDER = re.compile(r"(^<.*>$)|(\bTODO\b)|(\bFIXME\b)|(\byour name\b)|(^\.\.\.$)", re.I)
 
@@ -46,27 +45,27 @@ BARE_TOOL_NAMES = {
     "claude code", "codex",
 }
 NOT_DISPLAYED = ("not displayed", "not-displayed")
-HONESTY = ("contract_before_build", "booking_rules_unchanged", "simulated_never_passed", "only_own_systems_tested",
-           "outputs_unedited", "ai_usage_disclosed")
+HONESTY = ("tests_written_first", "review_was_read_only", "simulated_never_passed", "only_own_systems_tested",
+           "runs_unedited", "no_secrets_or_personal_data", "ai_usage_disclosed")
 SELECTIONS = ("code-based", "low-code")
-STARTS = ("week-11", "week-10", "week-08", "new")
-LANGUAGES = ("ts", "js", "py", "other")
-COUNTS = (("code_pass", "code_pass"), ("lowcode_pass", "lowcode_pass"), ("lowcode_simulated", "lowcode_simulated"),
-          ("claims_checked", "claims_checked"))
+RELEASES = ("ready", "ready-with-conditions", "not-ready")
+COUNTS = (("test_cases", "test_cases"), ("code_pass", "code_pass"), ("lowcode_pass", "lowcode_pass"),
+          ("findings", "findings"), ("findings_confirmed", "findings_confirmed"), ("fixes", "fixes"),
+          ("exchanges", "exchanges"))
 
 TITLES = {
-    "D1": "schema and week",
-    "D2": "student.name",
+    "D1": "schema and assignment",
+    "D2": "student.name and student.group",
     "D3": "student.student_id",
     "D4": "student.github",
     "D5": "assistant.tool",
     "D6": "assistant.model is an exact model name or not displayed",
-    "D7": "project: starting point, baseline commit, language, builder and its free plan",
+    "D7": "app: name, language, low-code platform, starting version",
     "D8": "checker numbers add up",
     "D9": "checker numbers match a run made now",
     "D10": "checker.commit",
     "D11": "known_fails lists exactly what still fails",
-    "D12": "counts and the recommendation match lab-report.md",
+    "D12": "counts and decisions match report.md",
     "D13": "review_findings: three, each naming what it is about",
     "D14": "honesty block answered",
 }
@@ -228,14 +227,16 @@ def validate(doc, folder):
     measured = (run or {}).get("measured") or {}
 
     # D1
-    schema, week = get(doc, "schema"), get(doc, "week")
-    ok = str(schema) == "1" and str(week) == "12"
+    schema, assignment = get(doc, "schema"), get(doc, "assignment")
+    ok = str(schema) == "1" and assignment == "sis-06"
     rep.add("D1", "PASS" if ok else "FAIL",
-            "schema 1, week 12" if ok else "schema must be 1 and week must be \"12\" (got %r, %r)"
-            % (None if schema is KeyError else schema, None if week is KeyError else week))
+            "schema 1, assignment sis-06" if ok else "schema must be 1 and assignment \"sis-06\" - do not edit these")
 
     # D2
-    text_field(rep, "D2", doc, "student.name")
+    name, group = get(doc, "student.name"), get(doc, "student.group")
+    lacks = [k for k, v in (("student.name", name), ("student.group", group)) if empty(v) or not isinstance(v, str)]
+    rep.add("D2", ("ERROR" if name is KeyError or group is KeyError else "FAIL") if lacks else "PASS",
+            "empty: " + ", ".join(lacks) if lacks else "name and group filled")
 
     # D3-D5
     text_field(rep, "D3", doc, "student.student_id",
@@ -252,32 +253,25 @@ def validate(doc, folder):
 
     # D7
     probs = []
-    start = get(doc, "project.starting_point")
-    if start not in STARTS:
-        probs.append("project.starting_point must be one of: " + " | ".join(STARTS))
-    elif measured.get("starting_point") and start != measured["starting_point"]:
-        probs.append("project.starting_point says %s, lab-report.md section 1 says %s" % (start, measured["starting_point"]))
-    base = get(doc, "project.baseline_commit")
-    base = base.strip() if isinstance(base, str) else base
-    if not isinstance(base, str) or not SHORT_SHA.match(base):
-        probs.append("project.baseline_commit must be the hash of the baseline commit (Part 1)")
-    elif measured.get("baseline_commit") and not (
-            measured["baseline_commit"].lower().startswith(base.lower()) or base.lower().startswith(measured["baseline_commit"].lower())):
-        probs.append("project.baseline_commit says %s, lab-report.md section 1 says %s" % (base, measured["baseline_commit"]))
-    if get(doc, "project.language") not in LANGUAGES:
-        probs.append("project.language must be one of: " + " | ".join(LANGUAGES))
-    builder, plan = get(doc, "project.lowcode_builder"), get(doc, "project.lowcode_plan")
-    if empty(builder) or not isinstance(builder, str):
-        probs.append("project.lowcode_builder is empty")
-    if empty(plan) or not isinstance(plan, str) or not re.search(r"\bfree\b", plan, re.I):
-        probs.append("project.lowcode_plan must name the free plan, e.g. free (Community)")
+    for key in ("app.name", "app.language", "app.lowcode_platform"):
+        v = get(doc, key)
+        if empty(v) or v is KeyError or not isinstance(v, str):
+            probs.append("%s is empty" % key)
+    start = get(doc, "app.starting_version")
+    start = start.strip() if isinstance(start, str) else start
+    if not isinstance(start, str) or not (start.lower() == "new" or SHORT_SHA.match(start)):
+        probs.append("app.starting_version must be new or a commit hash")
+    elif measured.get("starting_version") and not (
+            measured["starting_version"].lower().startswith(start.lower()) or start.lower().startswith(measured["starting_version"].lower())):
+        probs.append("app.starting_version says %s, report.md section 1 says %s" % (start, measured["starting_version"]))
     rep.add("D7", "FAIL" if probs else "PASS",
-            "; ".join(probs) if probs else "%s, %s, then %s (%s)" % (start, get(doc, "project.language"), builder, plan))
+            "; ".join(probs) if probs else "%s (%s, and %s), starting from %s" % (
+                get(doc, "app.name"), get(doc, "app.language"), get(doc, "app.lowcode_platform"), start))
 
     # D8-D9
     nums = {k: as_int(get(doc, "checker." + k)) for k in ("pass", "fail", "error")}
     if now is None:
-        rep.add("D8", "ERROR", "tests/check_comparison.py could not be run - is it next to this file, unedited?")
+        rep.add("D8", "ERROR", "tests/check_sis.py could not be run - is it next to this file, unedited?")
         rep.add("D9", "ERROR", "no checker run to compare with")
     elif any(v is None for v in nums.values()):
         rep.add("D8", "FAIL", "checker.pass / fail / error must all be whole numbers")
@@ -330,12 +324,13 @@ def validate(doc, folder):
             probs.append("counts.%s must be a whole number" % key)
         elif found is not None and found != value:
             probs.append("counts.%s says %d, your files say %d" % (key, value, found))
-    value = get(doc, "decision.recommended")
-    if value not in SELECTIONS:
-        probs.append("decision.recommended must be one of: " + " | ".join(SELECTIONS))
-    elif measured.get("recommended") and value != measured["recommended"]:
-        probs.append("decision.recommended says %s, lab-report.md 9.4 says %s" % (value, measured["recommended"]))
-    rep.add("D12", "FAIL" if probs else "PASS", "; ".join(probs) if probs else "counts and the recommendation match")
+    for key, allowed, mkey, where in (("selected", SELECTIONS, "selected", "8.3"), ("release", RELEASES, "release", "9.2")):
+        value = get(doc, "decision." + key)
+        if value not in allowed:
+            probs.append("decision.%s must be one of: %s" % (key, " | ".join(allowed)))
+        elif measured.get(mkey) and value != measured[mkey]:
+            probs.append("decision.%s says %s, report.md %s says %s" % (key, value, where, measured[mkey]))
+    rep.add("D12", "FAIL" if probs else "PASS", "; ".join(probs) if probs else "counts and decisions filled and match")
 
     # D13
     findings = get(doc, "review_findings")
@@ -344,7 +339,7 @@ def validate(doc, folder):
     ok = len(findings) >= 3 and not weak
     rep.add("D13", "PASS" if ok else "FAIL",
             "%d review findings" % len(findings) if ok
-            else "review_findings needs 3 or more lines, each naming a test case, an SC, a reason code or a file "
+            else "review_findings needs 3 or more lines, each naming a test case, an AC, a finding or a file "
                  "(found %d, %d too thin)" % (len(findings), len(weak)))
 
     # D14
@@ -358,7 +353,7 @@ def validate(doc, folder):
 
 
 def print_human(rep, path):
-    print("Week 12 submission.yml - shape only, never quality   (%s)\n" % path)
+    print("SIS #06 submission.yml - shape only, never quality   (%s)\n" % path)
     width = max(len(r["title"]) for r in rep.rows)
     for r in rep.rows:
         print(("%-6s %-4s %-*s  %s" % (r["verdict"], r["id"], width, r["title"], r["message"])).rstrip())
@@ -368,17 +363,17 @@ def print_human(rep, path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Validate week-12/submission.yml")
+    parser = argparse.ArgumentParser(description="Validate sis-06/submission.yml")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--file", default="submission.yml")
     args = parser.parse_args()
 
     if args.file == "submission.yml" and not os.path.exists("submission.yml") and not os.path.isdir("tests"):
-        msg = "run this from inside your week-12/ folder:  cd week-12 && python tests/validate_submission.py"
+        msg = "run this from inside your sis-06/ folder:  cd sis-06 && python tests/validate_submission.py"
         print(json.dumps({"ok": False, "error": msg}) if args.json else "ERROR: " + msg)
         return 3
     if not os.path.exists(args.file):
-        msg = "%s not found - copy it from Week_12.zip" % args.file
+        msg = "%s not found - copy it from SIS_04.zip" % args.file
         print(json.dumps({"ok": False, "error": msg}) if args.json else "ERROR: " + msg)
         return 2
     try:
@@ -403,7 +398,8 @@ def main():
             "declared": {
                 "student_id": val("student.student_id"),
                 "github": val("student.github"),
-                                "tool": val("assistant.tool"),
+                "group": val("student.group"),
+                "tool": val("assistant.tool"),
                 "model": val("assistant.model"),
                 "project": val("project"),
                 "commit": val("checker.commit"),

@@ -1,1 +1,0 @@
-Appsmith Community was selected as the free builder, but this environment had no account credentials or working browser session, so no live export could be created or downloaded. The planned configuration and result checks are documented in lab-report.md; evidence/lowcode-form.png is a configuration screenshot placeholder and must not be treated as a live run.
