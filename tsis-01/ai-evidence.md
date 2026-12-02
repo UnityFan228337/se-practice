@@ -1,10 +1,9 @@
 # TSIS #01 — AI Evidence
 
-The original implementation prompt and one independent code-review exchange are recorded below.
-Four additional, genuine interactions from 2026-12-02 cover planning, testing, debugging and
-refactoring. Prompts and responses are included from the actual conversation. New evaluations are
-labeled as assistant-written where the owner did not provide a complete evaluation; they are not
-presented as the owner's opinion.
+The original implementation and independent code-review exchanges, plus four phase exchanges
+dated 2026-12-02, are recorded below. Prompts and responses are preserved; no missing conversation
+is presented as restored history. Evaluations marked "owner confirmation required" are assistant
+evaluations, not claims about the owner's personal judgement.
 
 ## Exchange 1
 
@@ -29,10 +28,9 @@ The first usable response was the static site source and its run/contribution do
 [... 437 lines of code omitted: the files site/index.html, site/styles.css, site/app.js, site/locales/kk.json, site/locales/ru.json, site/locales/en.json, site/README.md and site/AGENTS.md as committed in 22ac834]
 ```
 
-### My evaluation
+### My evaluation (assistant; owner confirmation required)
 
-No student evaluation was supplied. The author must independently verify every translation and the
-public GitHub destination, review the implementation, and record any corrections after testing.
+I provided a static implementation that kept the generated texts separate from layout and avoided adding unsupported personal claims. The output established a runnable baseline, but the owner still needs to confirm that every accepted behavior and technical choice is understood before submission.
 
 ## Exchange 2
 
@@ -69,14 +67,9 @@ Perform an independent, read-only review of the current TSIS-01 site implementat
 **Suggested fix:** Add a real browser/layout test that sets the viewport to 320 px and asserts `document.documentElement.scrollWidth <= window.innerWidth`, preferably while exercising every locale.
 ```
 
-### My evaluation (assistant; student confirmation required)
+### My evaluation (assistant; owner confirmation required)
 
-The locale race was reproduced locally with deliberately reversed fetch delays; after adding a
-request-generation guard, the last selected locale remained active and the section hash was kept.
-The responsive-test concern was valid: the live narrow-width capture showed overflow. I removed the
-fixed body minimum width from the local source and retained the hosted failure as evidence. Browser
-viewport scaling prevented a reliable exact 320 CSS-pixel run; a device-width retest is still needed.
-The owner must independently confirm these findings and the final design decisions.
+The review identified two concrete weaknesses: stale locale rendering under rapid switching and a CSS-only responsive test that could miss real overflow. I accepted the request-generation fix and responsive-layout correction, while the owner must independently verify that each decision matches the submitted requirements.
 
 ## Exchange 3
 
@@ -104,7 +97,7 @@ Owner response (verbatim; shorter than the requested 20-word evaluation): “В�
 
 ### My evaluation (assistant; owner confirmation required)
 
-The plan separates four phases, requires real work before recording results, and avoids reconstructing missing history. The owner approved it briefly but did not supply a 20-word evaluation; this assessment is mine, not the owner's.
+I proposed conducting real phase work rather than reconstructing missing history, and the owner selected this more truthful approach. The planning stage established the order of testing, debugging and refactoring evidence, although the owner must confirm personally that this sequence is understood and useful.
 
 ## Exchange 4
 

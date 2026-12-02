@@ -46,8 +46,13 @@ class SiteContractTests(unittest.TestCase):
 
     def test_document_declares_utf8_and_title(self):
         html = self.get_text("/")
+        html = html.replace("\r\n", "\n")
         self.assertIn('charset="utf-8"', html)
         self.assertIn("<title>Portfolio | UnityFan228337</title>", html)
+        self.assertIn('kk: {\n          title: "Жеке портфолио | UnityFan228337"', html)
+        self.assertIn('ru: {\n          title: "Личное портфолио | UnityFan228337"', html)
+        self.assertIn('en: {\n          title: "Personal portfolio | UnityFan228337"', html)
+        self.assertLess(html.index("const metadataByLocale"), html.index('<script src="app.js" defer>'))
 
     def test_navigation_targets_existing_sections(self):
         html = self.get_text("/")

@@ -2,7 +2,7 @@
 
 **Name:** Yaroslav
 **Group:** [CSCI-2208] Software Engineering - Fall 2026
-**Date:** 01.12.2026
+**Date:** 02.12.2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -103,11 +103,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-01 | b9a1212 | None | Established scope, privacy boundaries, 8 functional requirements, 6 quality requirements, 6 stories/criteria and a two-iteration backlog before implementation. |
-| CP2 Design | 2026-12-01 | 1b83acc | None | Added the sitemap, desktop/mobile wireframes, editable sequence and component diagrams, and documented the static multilingual architecture and trade-offs. |
+| CP1 Requirements | 2026-12-01 | b9a1212 | None | Commit exists in the local repository history; established the requirements baseline before implementation. |
+| CP2 Design | 2026-12-01 | 1b83acc | None | Commit exists in the local repository history; added the design sources and wireframes. |
 | CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
-| CP4 Quality | 2026-12-01 | 0e46b41 (quality follow-up to 690ffbe) | None | Independent review found a locale race and a responsive-test gap; added a request-generation guard, removed the fixed body minimum width and recorded a local browser test. The changes are not deployed yet. |
-| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Captured the public site and recorded the mobile overflow and cross-client DNS discrepancy. A friend/classmate test was reported later on 2026-12-02 and is documented in §7.4; uploading the latest local source and writing the student reflection remain outstanding. |
+| CP4 Quality | 2026-12-02 | 0e46b41 | None | Post-launch quality follow-up, chronologically after CP5: fixed the locale request race and local responsive-width issue. This is the current local site-source commit; it has not been uploaded to hosting. |
+| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Recorded the deployed version's narrow-width overflow and cross-client DNS discrepancy. The owner later reported a friend test on 2026-12-02 (§7.4), and the final reflection was revised in the student's own wording. |
 
 ---
 
@@ -125,6 +125,10 @@ language version exists (`n/a` for an image without text).
 | Language controls and error messages | yes | yes | yes | Copilot-generated locale strings, stored with the project; project author. | No external translation service or third-party assets; owner reports no issues, but no independent language review was performed. |
 | GitHub contact link | yes | yes | yes | Public username `UnityFan228337`, supplied by the owner; profile owner controls destination. | Link only; no profile content copied. |
 | Page title and description | yes | yes | yes | Original metadata in locale JSON files; drafted by Copilot. | No third-party material; owner review pending. |
+| Proposed About block (not published) | n/a | n/a | n/a | TODO: owner supplies specific, verifiable text and its source. | Owner said any proposed section may be considered; no personal claim is published without exact facts and verification. |
+| Proposed Skills block (not published) | n/a | n/a | n/a | TODO: owner supplies skills and evidence, such as a relevant public repository. | Same: obtain exact facts and confirm before publication. |
+| Proposed Projects block (not published) | n/a | n/a | n/a | TODO: owner supplies public repository URLs and accurate descriptions. | Repository content and claims must be checked before publication. |
+| Proposed Links block (not published) | n/a | n/a | n/a | TODO: owner supplies exact public profile URLs. | Publish only links the owner confirms. |
 
 ### 3.2 Personal details
 
@@ -199,6 +203,7 @@ At least two.
 | --- | --- | --- | --- |
 | 1 | Keep a single-page static site with locale JSON files | Separate pages or a framework | Smaller attack surface and easy free static hosting, at the cost of a small client-side locale loader. |
 | 2 | Omit photographs and unverified profile claims | Use stock imagery and generic biography | Avoids licensing/privacy risks and false claims, but makes the portfolio intentionally sparse until the owner supplies verified content. |
+| 3 | Keep translated body text only in locale JSON while English remains the HTML fallback | Duplicate the full page in three static HTML documents | One set of layout markup is easier to maintain, but English body copy may briefly appear before the locale JSON loads and crawlers without JavaScript may index the English fallback. A synchronous localized title/description map in the HTML head prevents metadata flicker but duplicates those metadata strings and can drift from the JSON. |
 
 ### 4.5 Reused components
 

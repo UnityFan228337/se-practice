@@ -9,7 +9,7 @@ submission declarations.
 | Copilot SDK in VS Code | Model not displayed; owner confirms free plan | Requirements draft, static first implementation, translation draft, test planning and code cleanup | `report.md`, `site/`, `design/`, `tests/test_site.py`, `ai-evidence.md`, `submission.yml`, this file |
 | Independent reviewing agent | Copilot SDK code-review agent; model not displayed | Read-only review of requirements, security, accessibility, maintainability and responsive behavior; owner verification remains required | `site/app.js`, `tests/test_site.py` |
 
-**I used only free plans and free tokens; I bought no subscription, host or domain:** yes (confirmed by the owner)
+**I used only free plans and free tokens; I bought no subscription, host or domain:** yes
 
 **Every fact about me on the website is true, and I checked every sentence the AI wrote about me:** yes for the limited fact that the owner supplied the public GitHub username; no biography claims were added. Owner review remains required.
 
@@ -25,7 +25,7 @@ submission declarations.
 decisions and the reflection are my own judgement, written by me:** no; AI assistance was used across the project. The student reports revising the reflection and is responsible for confirming that its final wording and claims represent their own experience.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Four additional phase entries now include assistant-written evaluations where the owner did not provide a complete evaluation; the owner should confirm those assessments.
+was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Assistant-written evaluations are explicitly marked and require owner confirmation; they must not be presented as the owner's personal opinions.
 
 **No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes; there are no credentials.
 
