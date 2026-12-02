@@ -8,6 +8,7 @@ button { margin-top: 1rem; padding: 0.6rem 1.2rem; border: 0; border-radius: 8px
 .available { color: #2f8f84; }
 .unavailable { color: #c0392b; }
 .error { color: #c0392b; margin-top: 0.75rem; }
+.decision { margin-top: 1rem; padding: 0.8rem 1rem; border: 1px solid #d7dde7; border-radius: 8px; }
 @media (max-width: 480px) {
   .page { margin: 0; border-radius: 0; }
   .row { flex-direction: column; }
