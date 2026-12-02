@@ -248,7 +248,7 @@ Whole minutes, timed as you went.
 | Dependency and platform updates (SCA) | Ran `npm ci` and read `npm audit`; 5 vulnerabilities (2 moderate, 1 high, 2 critical) | issue | n/a | Builder patches would be controlled by the platform vendor |
 | Safe manual runtime checks (DAST) | Ran local build and tests; did not test third-party systems | ok | n/a | Only `127.0.0.1` code build was opened |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
 
 ---
 
@@ -262,7 +262,7 @@ implementation + debugging from §7.1, in minutes.
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
 | Functional tests | 8/8 | 0/8 | Code Vitest T1-T8 passed; low-code T1-T8 were NOT RUN |
-| Build and repair time | 25 | 10 | Code implementation 20 + debugging 5; low-code setup 10, implementation/debugging 0 |
+| Build and repair time | 25 | 0 | Code implementation 20 + debugging 5; low-code implementation 0 + debugging 0 |
 | Customization | Full source control | Not exercised | Code uses separate validation, rules and UI files |
 | Security controls | 5 of 6 rows ok/issue | n/a for 6 rows | npm audit found 5 vulnerabilities; live platform controls unavailable |
 | Versioning / portability | Git, TypeScript source | No export | Code source is committed; low-code README explains missing export |
