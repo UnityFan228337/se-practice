@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Code-based stack (language, framework, test runner) | |
-| Low-code builder | |
-| Assistant (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Where the code build ran (Bolt.new / my computer / Codespace) | |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-10 |
+| Baseline commit — Part 1, step 5 | 4feb661 |
+| Code-based stack (language, framework, test runner) | TypeScript, React, Vite, Vitest |
+| Low-code builder | Appsmith Community |
+| Assistant (tool) | GitHub Copilot in VS Code using Copilot SDK |
+| Its exact model (with its version, or `not displayed`) | not displayed |
+| Where the code build ran (Bolt.new / my computer / Codespace) | my computer |
 
 ---
 
@@ -29,10 +29,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | |
-| The availability function (file and name) | |
-| The booking data the page holds now | |
-| The behaviour I expect, in one sentence | |
+| Current version (commit hash) | 4feb661 |
+| The availability function (file and name) | `week-12/app/src/booking.ts`, `canBook` and `evaluateAvailability` |
+| The booking data the page holds now | Room A-101 with B1 10:00-11:00 only |
+| The behaviour I expect, in one sentence | A future request should be available unless it crosses the existing booking or violates the room rules. |
 
 ### 2.2 The existing checks
 
@@ -40,12 +40,16 @@ The command you ran and its **real** output, before any change. A project with n
 `none:` and why, in the block.
 
 ```text
-(paste here)
+RUN  v3.2.7 C:/Users/yar/Desktop/se/se-practice/week-12/app
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+ Duration  431ms
 ```
 
 ### 2.3 The baseline screenshot
 
-<!-- What evidence/baseline.png shows. Write below this line -->
+The baseline screenshot shows the original Smart Campus page concept with Room A-101, B1 10:00-11:00, and current time 09:00. It was captured before implementation changes.
 
 ---
 
@@ -53,7 +57,7 @@ The command you ran and its **real** output, before any change. A project with n
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check whether a room is available for a requested start time and duration, so that I can choose a valid reservation without changing existing bookings.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -61,25 +65,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | Start input compared with the now input; `past_time` message below the result. | Start-time control compared with the current-time control; `past_time` text. |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Duration input parsed as a whole number; zero or negative yields `invalid_time`, above 120 yields `too_long`. | Duration control validated before rule execution; same reason codes. |
+| SC3 | Overlapping bookings are unavailable. | Deterministic interval check against B1 and B2; overlap yields `overlap`. | The workflow checks B1 and B2 using start `<` booking end and end `>` booking start. |
+| SC4 | Blocked room is unavailable. | Room-blocked checkbox checked after duration and time rules; yields `room_blocked`. | Room-status control mapped to yes/no; blocked branch yields `room_blocked`. |
+| SC5 | Display a clear decision without changing existing bookings. | Read-only fixed B1/B2 array, separate `isAvailable`, `reasonCode`, and message display. | Fixed booking data shown read-only and never appended by test runs. |
+| SC6 | Invalid input receives understandable feedback. | Invalid duration produces the clear `invalid_time` message, with no booking mutation. | Invalid duration branch displays a clear validation message. |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | `HH:MM`, same day | HTML time input named Start | Appsmith text/time input named start |
+| `durationMinutes` | whole number of minutes | Number input named Duration | Appsmith number input named durationMinutes |
+| `roomBlocked` | yes / no | Checkbox with yes/no state | Select control with yes/no options |
+| `now` | `HH:MM`, 09:00 in tests | HTML time input named Current time | Text/time input named now |
+| `bookings` | fixed B1 and B2, never changed | Constant array in `booking.ts` | Fixed JSON/table data for B1 and B2 |
+| `isAvailable` | true / false | Boolean in the availability result | Result text with an explicit true/false variable |
+| `reasonCode` | six fixed codes | Quoted reason codes in `booking.ts` | Expression output selecting exact reason code |
+| `message` | clear sentence | Message text in the result UI | Text widget bound to the reason-code branch |
 
 ---
 
@@ -176,14 +180,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 minutes | Available · `available` | | | | |
+| T2 | 10:30, 60 minutes | Unavailable · `overlap` | | | | |
+| T3 | 11:30, 60 minutes, blocked = yes | Unavailable · `room_blocked` | | | | |
+| T4 | 11:30, 0 minutes | validation error · `invalid_time` | | | | |
+| T5 | 11:30, 121 minutes | validation error · `too_long` | | | | |
+| T6 | 08:00, 30 minutes | validation error · `past_time` | | | | |
+| T7 | 13:00, 60 minutes | Available · `available` | | | | |
+| T8 | run T1-T7, then look at bookings | exactly B1 and B2 · `unchanged` | | | | |
 
 ---
 
