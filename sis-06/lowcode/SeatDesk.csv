@@ -1,0 +1,8 @@
+Name,Seats,Name Check,Seat Whole,Seat Range,Duplicate,Result
+Alice,2,OK,OK,OK,NO,"RESERVED: Alice, seats=2"
+Bob,1,OK,OK,OK,NO,"RESERVED: Bob, seats=1"
+Cara,4,OK,OK,OK,NO,"RESERVED: Cara, seats=4"
+Dana,0,OK,OK,FAIL,NO,Seats must be between 1 and 4
+Dana,5,OK,OK,FAIL,NO,Seats must be between 1 and 4
+Eve,2.5,OK,FAIL,FAIL,NO,Seats must be a whole number
+N with 51 characters,2,FAIL,OK,OK,NO,Name must be 50 characters or fewer
