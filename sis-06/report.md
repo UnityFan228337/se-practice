@@ -1,8 +1,8 @@
 # SIS #06 — Report
 
-**Name:** Yaroslav
-**Group:** SITE
-**Date:** 2026-12-02
+**Name:**
+**Group:**
+**Date:**
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | SeatDesk — accepts fictional event-seat requests and confirms or rejects them |
-| The feature (one line) | Reserve 1–4 seats for a fictional event |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | new |
-| Code-based stack (language, framework) | Python 3.15.2, standard library only |
-| Low-code platform and plan | Google Sheets, free Google account |
-| Assistant (tool) | GitHub Copilot (Copilot SDK in VS Code) |
-| Exact model (with its version, or `not displayed`) | not displayed |
-| Environment (OS, browser, editor, runtime versions) | Windows; Microsoft Edge; VS Code; Python 3.15.2 |
+| Application (name, and what it does in one line) | |
+| The feature (one line) | |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | |
+| Code-based stack (language, framework) | |
+| Low-code platform and plan | |
+| Assistant (tool) | |
+| Exact model (with its version, or `not displayed`) | |
+| Environment (OS, browser, editor, runtime versions) | |
 
 ---
 
@@ -28,11 +28,8 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 User, problem, feature and scope
 
-A small event organizer needs to collect simple seat requests without spreadsheets or a database. The user enters a fictional attendee name and a whole-number seat count, and SeatDesk tells them whether the request is accepted. This project demonstrates that one feature can be implemented twice and compared under the same rules.
-
-The feature is in scope for local, fictional requests: require a name from 1 to 50 characters, accept 1–4 seats inclusively, keep duplicate requests in a single local session, and present a clear success or error message. The code-based version validates and processes input before rendering text; the low-code version expresses the same rules with spreadsheet columns and formulas.
-
-Out of scope are payments, real identities, authentication, inventory synchronization, real-time capacity limits, network APIs, and production reservations. This is intentionally a small and non-sensitive demonstration. No real student records, credentials, or public data are used. A forced storage failure is only a test double that proves the user-facing failure path, not a connection to an external system.
+<!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
+     and what is out of scope. Write below this line -->
 
 ### 2.2 Acceptance criteria
 
@@ -41,29 +38,100 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | A valid name and 1–4 seats produce a confirmation naming both values | normal | Run T1, T2, T3 |
-| AC2 | Zero or five seats show a range error and no reservation is stored | boundary | Run T4 |
-| AC3 | An empty name or a non-integer seat count shows a clear validation error | invalid input | Run T5 |
-| AC4 | A repeated identical request is rejected as a duplicate and does not add a record | repeated | Run T6 |
-| AC5 | A name longer than 50 characters is rejected before processing | invalid input | Run T7 |
-| AC6 | When reservation storage cannot save, the app reports a failure and adds no record | failure | Run T8 |
+| AC1 | | | |
+| AC2 | | | |
+| AC3 | | | |
+| AC4 | | | |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | `name`: text, 1–50 characters after trimming; `seats`: integer 1–4. No real personal data |
-| Outputs | `RESERVED: {name}, seats={seats}` on success; a clear validation or failure message otherwise |
-| Rules | Trim name; reject empty/overlong names; reject booleans, strings and non-integral seat counts; accept 1–4; reject an identical trimmed name and seat pair already in session |
-| Error feedback | `Name is required`, `Name must be 50 characters or fewer`, `Seats must be a whole number`, `Seats must be between 1 and 4`, `Duplicate reservation`, or `Storage unavailable` |
+| Inputs (types, allowed ranges) | |
+| Outputs | |
+| Rules | |
+| Error feedback | |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | name=`Alice`, seats=`2` | `RESERVED: Alice, seats=2` |
-| 2 | name=`Bob`, seats=`1` | `RESERVED: Bob, seats=1` |
-| 3 | name=``, seats=`3` | `Name is required` |
+| 1 | | |
+| 2 | | |
+| 3 | | |
+
+---
+
+## 3. Task 2 — code-based implementation
+
+### 3.1 Structure
+
+The file in `code/` for each part (add the function name if you like: `code/logic.js: decide`).
+
+| Part | File in `code/` | What it does |
+| --- | --- | --- |
+| Input validation | | |
+| Core logic | | |
+| User-facing output | | |
+
+### 3.2 Build and run
+
+The commands, exactly as in `code/README.md`:
+
+```text
+(paste here)
+```
+
+### 3.3 Demonstration
+
+<!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+
+### 3.4 AI prompts, edits and my own decisions
+
+**Kind:** `prompt` (what you asked), `edit` (a substantive change to the AI's output) or `decision`
+(a choice you made yourself). At least three rows, at least one `prompt` and one `decision`.
+
+| # | Kind | What | Why |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+---
+
+## 4. Task 3 — low-code implementation
+
+### 4.1 Platform
+
+| | |
+| --- | --- |
+| Platform | |
+| Plan (`free` and its name) | |
+| Built-in AI used? (`no` / `yes`: what it generated) | |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+
+### 4.2 Configuration
+
+How each part of the contract (§2.3) is configured in the builder.
+
+| Part | How I configured it |
+| --- | --- |
+| Inputs | |
+| Rules | |
+| Outputs | |
+| Sample data | |
+| Expressions | |
+
+### 4.3 Restrictions and workarounds
+
+| Restriction | Workaround |
+| --- | --- |
+| | |
+
+### 4.4 Incomplete, mocked or simulated
+
+<!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
+     "None" only if it is true. Write below this line -->
 
 ---
 
@@ -75,13 +143,227 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | `Alice`, `2` | `RESERVED: Alice, seats=2` | Pending first implementation run | NOT RUN | No Google Sheets account or live workbook in this environment | NOT RUN |
-| T2 | boundary | `Bob`, `1` | `RESERVED: Bob, seats=1` | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
-| T3 | boundary | `Cara`, `4` | `RESERVED: Cara, seats=4` | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
-| T4 | boundary | `Dana`, `0` and `Dana`, `5` | `Seats must be between 1 and 4`; no record | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
-| T5 | invalid | `Eve`, `2.5` | `Seats must be a whole number`; no record | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
-| T6 | repeated | submit `Alice`, `2` twice | second: `Duplicate reservation`; one record | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
-| T7 | invalid | name length `51`, seats `2` | `Name must be 50 characters or fewer`; no record | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
-| T8 | error | storage raises `RuntimeError` | `Storage unavailable`; no record | Pending first implementation run | NOT RUN | No live workbook; formula configuration is export-only | NOT RUN |
+| T1 | | | | | | | |
+| T2 | | | | | | | |
+| T3 | | | | | | | |
+| T4 | | | | | | | |
+| T5 | | | | | | | |
+| T6 | | | | | | | |
+| T7 | | | | | | | |
+| T8 | | | | | | | |
 
 ---
+
+## 6. Task 5 — agentic code review
+
+### 6.1 The review
+
+How you made sure the assistant made no automatic changes, and what it was given:
+
+<!-- Write below this line -->
+
+What you sent, exactly:
+
+```text
+(paste here)
+```
+
+The answer, pasted unedited:
+
+```text
+(paste here)
+```
+
+### 6.2 The findings, investigated
+
+At least **five**. **Area:** `correctness`, `security`, `maintainability`, `testing` or
+`failure handling`. **Label:** `confirmed`, `plausible` or `unsupported`. A confirmed finding's
+evidence names a file in `code/` or a test case (T1…).
+
+| # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
+| --- | --- | --- | --- | --- | --- |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+
+### 6.3 The first fix
+
+**Finding:** #?
+
+**What I changed, and why:**
+
+The diff (`git diff`), or `not feasible` and why:
+
+```text
+(paste here)
+```
+
+The re-test (the real output, or the T-cases run again and their results):
+
+```text
+(paste here)
+```
+
+### 6.4 The second fix
+
+**Finding:** #?
+
+**What I changed, and why:**
+
+The diff (`git diff`), or `not feasible` and why:
+
+```text
+(paste here)
+```
+
+The re-test (the real output, or the T-cases run again and their results):
+
+```text
+(paste here)
+```
+
+---
+
+## 7. Task 6 — security assessment
+
+### 7.1 Threat model
+
+| Element | For this application |
+| --- | --- |
+| Assets | |
+| Trust boundaries | |
+| Attack surfaces | |
+| Likely misuse | |
+
+### 7.2 Inspection
+
+**Result:** `ok`, `issue` or `n/a`.
+
+| Area | What I inspected | Result | Evidence |
+| --- | --- | --- | --- |
+| Input / output handling | | | |
+| Injection or XSS | | | |
+| Permissions | | | |
+| Public sharing | | | |
+| Secrets | | | |
+
+### 7.3 SAST, DAST and SCA
+
+| Kind | What it is, in my words | What I applied to this project | Result |
+| --- | --- | --- | --- |
+| SAST | | | |
+| DAST | | | |
+| SCA | | | |
+
+### 7.4 Agent tool permissions and prompt-injection exposure
+
+<!-- At least 30 words: what the coding assistant could read, run and change, and where text a
+     user types could reach a model as instructions. Write below this line -->
+
+---
+
+## 8. Task 7 — compare the approaches
+
+### 8.1 Time, in minutes
+
+| Phase | Code-based | Low-code |
+| --- | --- | --- |
+| Setup | | |
+| Implementation | | |
+| Debugging | | |
+| Testing | | |
+
+### 8.2 Comparison matrix
+
+Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table counts it.
+
+| Criterion | Code-based | Low-code | Evidence |
+| --- | --- | --- | --- |
+| Test pass count | | | |
+| Customization | | | |
+| Maintainability | | | |
+| Security controls | | | |
+| Portability / versioning | | | |
+| Cost | | | |
+
+### 8.3 My selection
+
+**Selected:** code-based / low-code
+
+<!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+
+---
+
+## 9. Task 8 — final engineering decision
+
+### 9.1 Summary
+
+| | |
+| --- | --- |
+| Confirmed defects | |
+| Fixes | |
+| Remaining limitations | |
+| Residual security risks | |
+
+### 9.2 Release decision
+
+**Decision:** Ready / Ready with conditions / Not ready
+
+<!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
+     Then at least 30 words: why, naming the findings or test cases it rests on. -->
+
+<!-- Write your justification below this line -->
+
+---
+
+## 10. Reflection
+
+<!-- 150-200 words, in your own words, without the assistant: how useful the AI was, which of its
+     suggestions were wrong, and what you verified yourself.
+     Worthless: "The AI was very helpful and saved me a lot of time."
+     Worth everything: "Claude (claude-sonnet-5-5) found that seats=2.5 was accepted (finding 1,
+     confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
+
+<!-- Write your reflection below this line -->
+
+**Next improvement:**
+
+---
+
+## 11. AI evidence appendix
+
+At least **two** complete exchanges.
+
+### 11.1 Exchange 1
+
+| | |
+| --- | --- |
+| Tool and date | |
+| Exact model | |
+| Prompt (summary) | |
+| Output I used | |
+| Problems I found in it | |
+| Changes I made | |
+| Verification sources | |
+
+### 11.2 Exchange 2
+
+| | |
+| --- | --- |
+| Tool and date | |
+| Exact model | |
+| Prompt (summary) | |
+| Output I used | |
+| Problems I found in it | |
+| Changes I made | |
+| Verification sources | |
+
+### 11.3 Checks I am keeping as FAIL or ERROR
+
+Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+
+| Check | Why it stays |
+| --- | --- |
+| | |
