@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Desktop low-fidelity wireframe</title>
+  <desc id="desc">A responsive portfolio landing page with navigation, language selection, a privacy note and GitHub contact.</desc>
+  <rect width="1200" height="760" fill="#f3f5f7"/>
+  <rect x="70" y="40" width="1060" height="680" rx="18" fill="#fff" stroke="#718096" stroke-width="2"/>
+  <rect x="100" y="70" width="1000" height="72" rx="8" fill="#e2e8f0"/>
+  <text x="125" y="113" font-family="sans-serif" font-size="24" fill="#1a202c">Portfolio.</text>
+  <text x="515" y="113" font-family="sans-serif" font-size="18" fill="#1a202c">Home · Contact</text>
+  <text x="805" y="113" font-family="sans-serif" font-size="18" fill="#1a202c">Қазақша · Русский · English</text>
+  <rect x="150" y="175" width="900" height="300" rx="14" fill="#edf2f7" stroke="#a0aec0"/>
+  <text x="195" y="220" font-family="sans-serif" font-size="16" fill="#4a5568">PERSONAL PORTFOLIO</text>
+  <text x="195" y="270" font-family="sans-serif" font-size="30" fill="#1a202c">A small, honest introduction</text>
+  <text x="195" y="315" font-family="sans-serif" font-size="18" fill="#4a5568">This page is a starting point for a personal portfolio.</text>
+  <text x="195" y="350" font-family="sans-serif" font-size="16" fill="#4a5568">Biography and project claims are omitted until verified.</text>
+  <rect x="195" y="380" width="230" height="42" rx="21" fill="#2b6cb0"/>
+  <text x="215" y="407" font-family="sans-serif" font-size="16" fill="#fff">Open GitHub profile ↗</text>
+  <text x="445" y="407" font-family="sans-serif" font-size="16" fill="#4a5568">github.com/UnityFan228337</text>
+  <rect x="150" y="500" width="900" height="120" rx="12" fill="#fff" stroke="#a0aec0"/>
+  <text x="190" y="535" font-family="sans-serif" font-size="15" fill="#4a5568">CONTACT</text>
+  <text x="190" y="570" font-family="sans-serif" font-size="21" fill="#1a202c">Find me on GitHub</text>
+  <text x="190" y="598" font-family="sans-serif" font-size="16" fill="#4a5568">GitHub is the only contact channel shared on this page.</text>
+  <text x="820" y="570" font-family="sans-serif" font-size="16" fill="#2b6cb0">Visit profile ↗</text>
+  <text x="150" y="665" font-family="sans-serif" font-size="15" fill="#718096">Footer · privacy statement · localized error/status message</text>
+</svg>

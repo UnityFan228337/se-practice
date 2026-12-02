@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile low-fidelity wireframe</title>
+  <desc id="desc">A narrow portfolio layout with stacked navigation, language controls, privacy note and GitHub contact.</desc>
+  <rect width="390" height="844" fill="#f3f5f7"/>
+  <rect x="12" y="18" width="366" height="808" rx="16" fill="#fff" stroke="#718096" stroke-width="2"/>
+  <rect x="28" y="38" width="334" height="112" rx="8" fill="#e2e8f0"/>
+  <text x="45" y="68" font-family="sans-serif" font-size="18" fill="#1a202c">Portfolio.</text>
+  <text x="45" y="98" font-family="sans-serif" font-size="15" fill="#1a202c">Home · Contact</text>
+  <text x="45" y="128" font-family="sans-serif" font-size="15" fill="#1a202c">Қазақша · Русский · English</text>
+  <rect x="28" y="168" width="334" height="350" rx="12" fill="#edf2f7" stroke="#a0aec0"/>
+  <text x="48" y="202" font-family="sans-serif" font-size="13" fill="#4a5568">PERSONAL PORTFOLIO</text>
+  <text x="48" y="244" font-family="sans-serif" font-size="23" fill="#1a202c">A small, honest</text>
+  <text x="48" y="272" font-family="sans-serif" font-size="23" fill="#1a202c">introduction</text>
+  <text x="48" y="312" font-family="sans-serif" font-size="15" fill="#4a5568">This page is a starting point</text>
+  <text x="48" y="336" font-family="sans-serif" font-size="15" fill="#4a5568">for a personal portfolio.</text>
+  <text x="48" y="372" font-family="sans-serif" font-size="14" fill="#4a5568">Biography and project claims</text>
+  <text x="48" y="394" font-family="sans-serif" font-size="14" fill="#4a5568">are omitted until verified.</text>
+  <rect x="48" y="420" width="246" height="42" rx="21" fill="#2b6cb0"/>
+  <text x="64" y="447" font-family="sans-serif" font-size="15" fill="#fff">Open GitHub profile ↗</text>
+  <text x="48" y="488" font-family="sans-serif" font-size="14" fill="#4a5568">github.com/UnityFan228337</text>
+  <rect x="28" y="536" width="334" height="180" rx="12" fill="#fff" stroke="#a0aec0"/>
+  <text x="48" y="570" font-family="sans-serif" font-size="13" fill="#4a5568">CONTACT</text>
+  <text x="48" y="602" font-family="sans-serif" font-size="19" fill="#1a202c">Find me on GitHub</text>
+  <text x="48" y="634" font-family="sans-serif" font-size="14" fill="#4a5568">GitHub is the only contact</text>
+  <text x="48" y="656" font-family="sans-serif" font-size="14" fill="#4a5568">channel shared on this page.</text>
+  <text x="48" y="690" font-family="sans-serif" font-size="14" fill="#2b6cb0">Visit profile ↗</text>
+  <text x="30" y="758" font-family="sans-serif" font-size="13" fill="#718096">Footer · privacy statement · localized status</text>
+</svg>
