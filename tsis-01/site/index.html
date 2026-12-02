@@ -6,6 +6,33 @@
   <meta name="description" content="A multilingual portfolio landing page with a privacy-first profile note.">
   <meta name="theme-color" content="#f5f7fb">
   <title>Portfolio | UnityFan228337</title>
+  <script>
+    (() => {
+      const metadataByLocale = {
+        kk: {
+          title: "Жеке портфолио | UnityFan228337",
+          description: "Құпиялылықты ескеретін көптілді портфолио парағы.",
+        },
+        ru: {
+          title: "Личное портфолио | UnityFan228337",
+          description: "Многоязычная страница портфолио с приоритетом конфиденциальности.",
+        },
+        en: {
+          title: "Personal portfolio | UnityFan228337",
+          description: "A multilingual portfolio landing page designed with privacy in mind.",
+        },
+      };
+      const requestedLocale = new URLSearchParams(window.location.search).get("lang");
+      const locale = Object.prototype.hasOwnProperty.call(metadataByLocale, requestedLocale)
+        ? requestedLocale
+        : "en";
+
+      document.documentElement.lang = locale;
+      document.title = metadataByLocale[locale].title;
+      document.querySelector('meta[name="description"]').content =
+        metadataByLocale[locale].description;
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
