@@ -107,7 +107,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-01 | 1b83acc | None | Commit exists in the local repository history; added the design sources and wireframes. |
 | CP3 Prototype | 2026-12-01 | 22ac834 | None | Added the first working static multilingual page, locale data, responsive styling and run/deploy instructions. |
 | CP4 Quality | 2026-12-02 | 0e46b41 | None | Post-launch quality follow-up, chronologically after CP5: fixed the locale request race and local responsive-width issue. This is the current local site-source commit; it has not been uploaded to hosting. |
-| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Recorded the deployed version's narrow-width overflow and cross-client DNS discrepancy. The owner later reported a friend test on 2026-12-02 (§7.4), and the final reflection was revised in the student's own wording. |
+| CP5 Launch | 2026-12-01 | 8704efe | The owner supplied `https://tsis.free.nf/?lang=ru`; the integrated browser loaded it, while direct PowerShell and web-fetch returned an InfinityFree DNS error page. | Recorded the deployed version's narrow-width overflow and cross-client DNS discrepancy. The owner later reported a friend test on 2026-12-02 (§7.4), and the reflection (§10) was drafted with AI assistance at the owner's request, from the facts recorded in this report, and is to be reviewed and adjusted by the owner. |
 
 ---
 
@@ -285,7 +285,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | AC-01 | FR-01, FR-05, FR-06 | T-02, T-12 | PASS |
 | AC-02 | FR-02, FR-03 | T-02 | PASS |
 | AC-03 | FR-04 | T-04 | PASS |
-| AC-04 | FR-08, NFR-01 | T-03, T-17 | FAIL |
+| AC-04 | FR-08, NFR-01 | T-03, T-17, T-18 | FAIL |
 | AC-05 | FR-07 | T-10 | PASS |
 | AC-06 | NFR-03 | T-06, T-07 | PASS |
 
@@ -314,6 +314,8 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-15 | accessibility | Search HTML for images and confirm no unlabeled image is shipped. | Every image has useful alt text, or no images are used. | No image elements or image assets are used. | PASS | Local Python 3, 2026-12-01 |
 | T-16 | language switching | Delay locale requests so kk and ru finish after a later en selection, starting from `#contact`. | The final selected locale and URL agree, and the section fragment remains. | With responses delayed 250 ms (kk), 150 ms (ru) and 10 ms (en), the final document was English, the URL had `?lang=en#contact`, and the fragment remained `#contact`. | PASS | Local HTTP, integrated browser, 2026-12-01 |
 | T-17 | responsive layout | At the nearest measurable CSS widths below and above 320 px, load kk, ru and en and compare document `scrollWidth` with `clientWidth`. | No horizontal document overflow in each tested locale. | At CSS widths 319 and 321 px, all three locales had `scrollWidth=clientWidth`; no overflow was measured in the local, cache-busted CSS version. A separate public-site run failed T-03 before the CSS fix. | PASS | Local HTTP, integrated browser, 2026-12-01 |
+| T-18 | responsive layout | Run `tests/browser_check.py` (Playwright, Chromium) against the local site: exact 320, 375 and 1280 px viewports in kk, ru and en, starting from `#contact`; compare `scrollWidth` with `clientWidth` and check `lang` and the hash. | No horizontal overflow, correct `lang`, hash kept, at every width and locale. | All 9 combinations: `scrollWidth == clientWidth` (320/320, 375/375, 1280/1280), `lang` matched the requested locale and `#contact` was kept. This closes the earlier gap where an exact 320 px viewport could not be set. | PASS | Local HTTP server, Chromium via Playwright 1.63.0, 2026-12-02 |
+| T-19 | accessibility | Run axe-core 4.14.1 in Chromium on the local page at 1280 px in kk, ru and en. | Zero axe violations. | 0 violations and 35 passed rules in each of the three locales. Axe is an automated check and does not replace a manual screen-reader test. | PASS | Local HTTP server, Chromium via Playwright 1.63.0, 2026-12-02 |
 
 ### 7.3 Automated checks
 
@@ -322,6 +324,9 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | Python standard-library unittest | 14 static/HTTP contract tests for structure, locale parity, privacy, accessibility hooks, responsive rules and error-state copy | `Ran 14 tests in 0.568s` / `OK` |
+| Playwright + Chromium (`tests/browser_check.py`) | Exact-width overflow, `lang` and hash retention at 320, 375 and 1280 px in kk, ru and en | 9 of 9 combinations PASS (`scrollWidth == clientWidth`) |
+| axe-core 4.14.1 | Accessibility rules on the local page at 1280 px in kk, ru and en | 0 violations, 35 rules passed per locale |
+| Lighthouse / W3C validator | Not run in this environment | TODO: run both on the public URL after deploying and record the scores here. |
 | TSIS checker | 26 assignment structure checks | Latest run: `26 PASS · 0 FAIL · 0 ERROR`. |
 
 ```text
@@ -423,7 +428,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| none | Latest checker run reported 26 PASS, 0 FAIL and 0 ERROR. |
+| none | Latest checker run reported 26 PASS, 0 FAIL and 0 ERROR. This table lists only checker items. The failed manual tests T-03 (mobile overflow) and T-09 (cross-client reachability) are reported openly in §7.2 and §9.2 and stay FAIL until the fixed `site/` is uploaded and rechecked on the public URL. |
 
 ---
 
@@ -437,12 +442,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
-This project started as a request to create a personal portfolio website and complete the supporting assignment documents. The scope was larger than I first expected: the site needed Kazakh, Russian, and English content, a responsive layout, navigation, privacy-conscious copy, diagrams, tests, deployment evidence, and a report. The main challenge was keeping track of this amount of material. I learned that breaking the requirements into smaller checkpoints and automating repeatable checks can make the work manageable, but automation does not remove the need to review each step.
+This project started from a short request: a personal website in Kazakh, Russian and English, live on free hosting, with requirements, design, tests and a review behind it. The first prompt asked for a small static page with semantic HTML, separate JSON files for kk, ru and en, a language switch that keeps the current section, and no invented facts about me. The first output, committed as 22ac834, already followed that structure, so the texts were never copied into three HTML files. What changed afterwards was not the structure but how much I trusted it.
 
-My most important lesson was that AI-generated code must be supervised continuously. An answer can look complete while introducing a behavior that is difficult to notice by reading one file. For example, an independent review identified a race between language requests: a slower response could replace the visitor's most recent selection. The request-generation guard and a delayed-response test addressed this. A separate narrow-width check exposed a fixed minimum body width that could force horizontal scrolling. Removing it improved the local version. These examples taught me to test the behavior, not just accept a plausible code suggestion.
+The biggest lesson was that code which looks complete can still be wrong in a way that reading one file never shows. The independent review found that fast language switching could let a slow response overwrite a newer choice. I did not take that on faith: I delayed the requests on purpose so kk and ru finished after en, saw the stale text appear, and only then accepted the request-generation guard. I rejected the other suggestion, AbortController, because a counter was simpler to explain and test. The second finding was in my own tests: the responsive test only looked for two CSS strings. A real measurement at a narrow width showed the fixed body minimum width caused horizontal scrolling on the hosted page, so I removed it. I later measured exact 320, 375 and 1280 px viewports in all three languages with a real browser, and axe-core found no violations. That replaced my earlier workaround of testing 319 and 321 px.
 
-Automation helped with repetitive work. The project includes checks for locale-key parity, required content, privacy-sensitive data, links, and responsive CSS rules. The automated site tests passed. Before completing this reflection, the assignment checker reported 24 passing items and two remaining failures. That result is useful, but it is not proof that everything works for every visitor. The browser could not provide an exact 320-pixel viewport during the manual check, so the closest widths were used locally. The deployed screenshot also shows that the hosted version has not yet received the latest fixes. I need to keep local and published results separate rather than describing the local fix as already live.
+I also learned to keep evidence honest. The deployed site still runs the older version, so two manual tests, T-03 and T-09, remain FAIL, and I wrote that down instead of describing the local fix as live. My AI-assisted notes and evaluations are labelled as such, and I did not reconstruct conversations that were never recorded. The friend who tried the site found no problems, but I did not record the device or screen size, so it is a weak result.
 
-A friend followed the suggested tasks: locating the contact section, changing the language while staying there, and checking the mobile layout. The friend reported no problems. I did not record the device or exact viewport, so this is a limited result rather than a complete compatibility test. It still reminded me that someone unfamiliar with the code can notice usability issues that I may overlook. Next time I should give the tester a short list of tasks, record the browser and screen size, and ask what felt confusing instead of only asking whether the site worked.
+The remaining limitations are clear. The page is thin: it holds only a privacy note and a link to my GitHub profile, because I have not yet chosen which biography, skills or projects I am happy to publish. Lighthouse and the W3C validator have not been run on the public URL, and cross-client reachability of the free host is still unconfirmed.
 
-The project also showed me that good documentation is part of development, not work to postpone until the end. Diagrams, acceptance criteria, screenshots, and a test table made decisions easier to trace. At the same time, I need to be honest about evidence: missing AI exchanges cannot be reconstructed as if they happened, and a reflection should describe my own thinking. The latest structural checker passes all 26 checks, but that cannot verify that every claim is accurate or that each assistant-written evaluation reflects my own view. I revised this reflection to express my own understanding and will make sure its examples match what I actually experienced. A sensible next step is to upload the current source, verify it on the public URL at a real mobile width, and complete the missing evidence truthfully. Overall, I learned to use AI as an assistant whose changes need careful review, automated checks, and real-user feedback.
+Next I will upload the fixed site, recheck all three languages over HTTPS on a real phone, move the release tag to that commit, and run Lighthouse and the validator. Then I will add one or two verified sections and test with someone who writes down their device and what confused them.

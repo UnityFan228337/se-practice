@@ -22,7 +22,7 @@ submission declarations.
 **Every important finding of the agentic review was verified by me before I acted on it:** no; a reviewer agent was used, but the student must independently verify and judge its findings.
 
 **The requirements, the privacy decisions, the design decisions, the test verdicts, the review
-decisions and the reflection are my own judgement, written by me:** no; AI assistance was used across the project. The student reports revising the reflection and is responsible for confirming that its final wording and claims represent their own experience.
+decisions and the reflection are my own judgement, written by me:** no; AI assistance was used across the project. The reflection in report.md §10 was drafted with AI assistance from the facts recorded in the report; the student is responsible for reviewing and adjusting it to match their own experience.
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
 was observed:** no; the owner reports that a friend/classmate tested the site and found no issues, but this result was not independently witnessed here. Assistant-written evaluations are explicitly marked and require owner confirmation; they must not be presented as the owner's personal opinions.

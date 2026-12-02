@@ -13,3 +13,9 @@ unresolved.
 failure: at the closest measurable CSS width (321 px), the page had horizontal overflow. The
 corresponding local source fix has not yet been uploaded to hosting; do not treat this screenshot as
 evidence that the deployed layout now passes.
+
+`local-320-kk.png`, `local-320-ru.png` and `local-320-en.png` were captured on 2026-12-02 from the local server
+at an exact 320 px viewport (Chromium via Playwright, `tests/browser_check.py`). They show the fixed local source,
+not the deployed site. Several earlier files (`launch-desktop`, `lang-en`, `local-preview-*`) are byte-identical;
+retake the `launch-*` and `lang-*` screenshots from the public HTTPS URL with the address bar visible after the
+fixed `site/` has been uploaded.

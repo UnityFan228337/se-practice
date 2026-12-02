@@ -36,8 +36,8 @@ counts:                         # the checker prints these under --json "measure
   nonfunctional_requirements: 6
   user_stories: 6
   acceptance_criteria: 6
-  tests: 17
-  tests_passed: 15
+  tests: 19
+  tests_passed: 17
   exchanges: 6
 
 checker:                        # from your LAST run of python tests/check_tsis.py
