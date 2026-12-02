@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-validate_submission.py - checks the shape of tsis-01/submission.yml. DO NOT EDIT.
+validate_submission.py - checks the shape of week-12/submission.yml. DO NOT EDIT.
 
-    python tests/validate_submission.py                # from inside tsis-01/
+    python tests/validate_submission.py                # from inside week-12/
     python tests/validate_submission.py --json         # machine-readable, for the grading pipeline
     python tests/validate_submission.py --file path/to/submission.yml
 
 It checks SHAPE, never QUALITY. A green run means the file can be read and graded, not that
-the work is good. It runs tests/check_tsis.py itself, so the numbers you declare are compared
+the work is good. It runs tests/check_comparison.py itself, so the numbers you declare are compared
 with a real run, and the number of checks is never typed in by hand.
 
-Verdicts, same vocabulary as check_tsis.py:
+Verdicts, same vocabulary as check_comparison.py:
     PASS   the field is present and well-formed
     FAIL   the field is present but wrong
     ERROR  the field is absent, or the checker could not be run to compare with
@@ -29,13 +29,14 @@ import re
 import subprocess
 import sys
 
-CHECKER = os.path.join("tests", "check_tsis.py")
+CHECKER = os.path.join("tests", "check_comparison.py")
 
 STUDENT_ID = re.compile(r"^\d{2}[A-Za-z]\d{6}$")
 GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 SHORT_SHA = re.compile(r"^[0-9a-fA-F]{7,40}$")
-CHECK_ID = re.compile(r"^(?:W[1-6]|D[12]|E[12]|A1|L(?:[1-9]|1[0-5]))$")
-NAMES_SOMETHING = re.compile(r"\b(?:N?FR|US|AC|T)-?\d{1,2}\b|"
+CHECK_ID = re.compile(r"^(?:A[1-3]|E[1-3]|L(?:[1-9]|1[0-2]))$")
+NAMES_SOMETHING = re.compile(r"\bT[1-8]\b|\b(?:SC|AC)\s?-?[1-6]\b|\bB[12]\b|"
+                             r"\b(?:invalid_time|past_time|too_long|room_blocked|overlap|available)\b|"
                              r"\b[\w/.-]+\.[A-Za-z]{1,5}\b", re.I)
 PLACEHOLDER = re.compile(r"(^<.*>$)|(\bTODO\b)|(\bFIXME\b)|(\byour name\b)|(^\.\.\.$)", re.I)
 
@@ -45,28 +46,27 @@ BARE_TOOL_NAMES = {
     "claude code", "codex",
 }
 NOT_DISPLAYED = ("not displayed", "not-displayed")
-HONESTY = ("free_plans_only", "content_truthful", "no_private_data_published", "permissions_obtained",
-           "translations_reviewed", "runs_unedited", "ai_usage_disclosed")
-AUTH = ("none", "implemented")
-DATE = re.compile(r"^2026-1[12]-\d{2}$")
-COUNTS = (("functional_requirements", "functional_requirements"),
-          ("nonfunctional_requirements", "nonfunctional_requirements"), ("user_stories", "user_stories"),
-          ("acceptance_criteria", "acceptance_criteria"), ("tests", "tests"), ("tests_passed", "tests_passed"),
-          ("exchanges", "exchanges"))
+HONESTY = ("contract_before_build", "booking_rules_unchanged", "simulated_never_passed", "only_own_systems_tested",
+           "outputs_unedited", "ai_usage_disclosed")
+SELECTIONS = ("code-based", "low-code")
+STARTS = ("week-11", "week-10", "week-08", "new")
+LANGUAGES = ("ts", "js", "py", "other")
+COUNTS = (("code_pass", "code_pass"), ("lowcode_pass", "lowcode_pass"), ("lowcode_simulated", "lowcode_simulated"),
+          ("claims_checked", "claims_checked"))
 
 TITLES = {
-    "D1": "schema and assignment",
-    "D2": "student.name and student.group",
+    "D1": "schema and week",
+    "D2": "student.name",
     "D3": "student.student_id",
     "D4": "student.github",
     "D5": "assistant.tool",
     "D6": "assistant.model is an exact model name or not displayed",
-    "D7": "site: HTTPS URL, final commit, tag, launch date, languages, authentication",
+    "D7": "project: starting point, baseline commit, language, builder and its free plan",
     "D8": "checker numbers add up",
     "D9": "checker numbers match a run made now",
     "D10": "checker.commit",
     "D11": "known_fails lists exactly what still fails",
-    "D12": "counts match report.md and ai-evidence.md",
+    "D12": "counts and the recommendation match lab-report.md",
     "D13": "review_findings: three, each naming what it is about",
     "D14": "honesty block answered",
 }
@@ -228,16 +228,14 @@ def validate(doc, folder):
     measured = (run or {}).get("measured") or {}
 
     # D1
-    schema, assignment = get(doc, "schema"), get(doc, "assignment")
-    ok = str(schema) == "1" and assignment == "tsis-01"
+    schema, week = get(doc, "schema"), get(doc, "week")
+    ok = str(schema) == "1" and str(week) == "12"
     rep.add("D1", "PASS" if ok else "FAIL",
-            "schema 1, assignment tsis-01" if ok else "schema must be 1 and assignment \"tsis-01\" - do not edit these")
+            "schema 1, week 12" if ok else "schema must be 1 and week must be \"12\" (got %r, %r)"
+            % (None if schema is KeyError else schema, None if week is KeyError else week))
 
     # D2
-    name, group = get(doc, "student.name"), get(doc, "student.group")
-    lacks = [k for k, v in (("student.name", name), ("student.group", group)) if empty(v) or not isinstance(v, str)]
-    rep.add("D2", ("ERROR" if name is KeyError or group is KeyError else "FAIL") if lacks else "PASS",
-            "empty: " + ", ".join(lacks) if lacks else "name and group filled")
+    text_field(rep, "D2", doc, "student.name")
 
     # D3-D5
     text_field(rep, "D3", doc, "student.student_id",
@@ -254,41 +252,32 @@ def validate(doc, folder):
 
     # D7
     probs = []
-    url = get(doc, "site.url")
-    url = url.strip() if isinstance(url, str) else ""
-    if not url.lower().startswith("https://"):
-        probs.append("site.url must be the https:// address")
-    elif STUDENT_ID.search(url.split("//", 1)[1].split("/", 1)[0].replace(".", " ").replace("-", " ")) \
-            or re.search(r"(?<![A-Za-z0-9])\d{2}[A-Za-z]\d{6}(?![A-Za-z0-9])", url):
-        probs.append("site.url holds a student ID - choose another subdomain")
-    elif measured.get("url") and measured["url"].rstrip("/").lower() != url.rstrip("/").lower():
-        probs.append("site.url says %s, report.md 9.1 says %s" % (url, measured["url"]))
-    commit = get(doc, "site.final_commit")
-    if not isinstance(commit, str) or not SHORT_SHA.match(commit.strip()):
-        probs.append("site.final_commit must be a commit hash")
-    elif measured.get("final_commit") and not (measured["final_commit"].lower().startswith(commit.lower())
-                                               or commit.lower().startswith(measured["final_commit"].lower())):
-        probs.append("site.final_commit says %s, report.md 9.1 says %s" % (commit, measured["final_commit"]))
-    tag = get(doc, "site.release_tag")
-    if empty(tag) or not isinstance(tag, str):
-        probs.append("site.release_tag is empty")
-    date = get(doc, "site.launch_date")
-    if not DATE.match(str(date or "")):
-        probs.append("site.launch_date must be YYYY-MM-DD, in November or December 2026")
-    langs = get(doc, "site.languages")
-    if not isinstance(langs, list) or len(langs) < 3 or "en" not in [str(x).lower() for x in langs]:
-        probs.append("site.languages must list en and two more, e.g. [kk, ru, en]")
-    elif measured.get("languages") and not set(str(x).lower() for x in langs) <= set(measured["languages"]):
-        probs.append("site.languages lists %s, the site declares %s" % (langs, measured["languages"]))
-    if get(doc, "site.authentication") not in AUTH:
-        probs.append("site.authentication must be none or implemented")
+    start = get(doc, "project.starting_point")
+    if start not in STARTS:
+        probs.append("project.starting_point must be one of: " + " | ".join(STARTS))
+    elif measured.get("starting_point") and start != measured["starting_point"]:
+        probs.append("project.starting_point says %s, lab-report.md section 1 says %s" % (start, measured["starting_point"]))
+    base = get(doc, "project.baseline_commit")
+    base = base.strip() if isinstance(base, str) else base
+    if not isinstance(base, str) or not SHORT_SHA.match(base):
+        probs.append("project.baseline_commit must be the hash of the baseline commit (Part 1)")
+    elif measured.get("baseline_commit") and not (
+            measured["baseline_commit"].lower().startswith(base.lower()) or base.lower().startswith(measured["baseline_commit"].lower())):
+        probs.append("project.baseline_commit says %s, lab-report.md section 1 says %s" % (base, measured["baseline_commit"]))
+    if get(doc, "project.language") not in LANGUAGES:
+        probs.append("project.language must be one of: " + " | ".join(LANGUAGES))
+    builder, plan = get(doc, "project.lowcode_builder"), get(doc, "project.lowcode_plan")
+    if empty(builder) or not isinstance(builder, str):
+        probs.append("project.lowcode_builder is empty")
+    if empty(plan) or not isinstance(plan, str) or not re.search(r"\bfree\b", plan, re.I):
+        probs.append("project.lowcode_plan must name the free plan, e.g. free (Community)")
     rep.add("D7", "FAIL" if probs else "PASS",
-            "; ".join(probs) if probs else "%s at %s, tag %s, %s" % (url, commit, tag, ", ".join(str(x) for x in langs)))
+            "; ".join(probs) if probs else "%s, %s, then %s (%s)" % (start, get(doc, "project.language"), builder, plan))
 
     # D8-D9
     nums = {k: as_int(get(doc, "checker." + k)) for k in ("pass", "fail", "error")}
     if now is None:
-        rep.add("D8", "ERROR", "tests/check_tsis.py could not be run - is it next to this file, unedited?")
+        rep.add("D8", "ERROR", "tests/check_comparison.py could not be run - is it next to this file, unedited?")
         rep.add("D9", "ERROR", "no checker run to compare with")
     elif any(v is None for v in nums.values()):
         rep.add("D8", "FAIL", "checker.pass / fail / error must all be whole numbers")
@@ -341,7 +330,12 @@ def validate(doc, folder):
             probs.append("counts.%s must be a whole number" % key)
         elif found is not None and found != value:
             probs.append("counts.%s says %d, your files say %d" % (key, value, found))
-    rep.add("D12", "FAIL" if probs else "PASS", "; ".join(probs) if probs else "counts filled and match")
+    value = get(doc, "decision.recommended")
+    if value not in SELECTIONS:
+        probs.append("decision.recommended must be one of: " + " | ".join(SELECTIONS))
+    elif measured.get("recommended") and value != measured["recommended"]:
+        probs.append("decision.recommended says %s, lab-report.md 9.4 says %s" % (value, measured["recommended"]))
+    rep.add("D12", "FAIL" if probs else "PASS", "; ".join(probs) if probs else "counts and the recommendation match")
 
     # D13
     findings = get(doc, "review_findings")
@@ -350,7 +344,7 @@ def validate(doc, folder):
     ok = len(findings) >= 3 and not weak
     rep.add("D13", "PASS" if ok else "FAIL",
             "%d review findings" % len(findings) if ok
-            else "review_findings needs 3 or more lines, each naming a requirement, a story, a criterion, a test or a file "
+            else "review_findings needs 3 or more lines, each naming a test case, an SC, a reason code or a file "
                  "(found %d, %d too thin)" % (len(findings), len(weak)))
 
     # D14
@@ -364,7 +358,7 @@ def validate(doc, folder):
 
 
 def print_human(rep, path):
-    print("TSIS #01 submission.yml - shape only, never quality   (%s)\n" % path)
+    print("Week 12 submission.yml - shape only, never quality   (%s)\n" % path)
     width = max(len(r["title"]) for r in rep.rows)
     for r in rep.rows:
         print(("%-6s %-4s %-*s  %s" % (r["verdict"], r["id"], width, r["title"], r["message"])).rstrip())
@@ -374,17 +368,17 @@ def print_human(rep, path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Validate tsis-01/submission.yml")
+    parser = argparse.ArgumentParser(description="Validate week-12/submission.yml")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--file", default="submission.yml")
     args = parser.parse_args()
 
     if args.file == "submission.yml" and not os.path.exists("submission.yml") and not os.path.isdir("tests"):
-        msg = "run this from inside your tsis-01/ folder:  cd tsis-01 && python tests/validate_submission.py"
+        msg = "run this from inside your week-12/ folder:  cd week-12 && python tests/validate_submission.py"
         print(json.dumps({"ok": False, "error": msg}) if args.json else "ERROR: " + msg)
         return 3
     if not os.path.exists(args.file):
-        msg = "%s not found - copy it from SIS_04.zip" % args.file
+        msg = "%s not found - copy it from Week_12.zip" % args.file
         print(json.dumps({"ok": False, "error": msg}) if args.json else "ERROR: " + msg)
         return 2
     try:
@@ -409,8 +403,7 @@ def main():
             "declared": {
                 "student_id": val("student.student_id"),
                 "github": val("student.github"),
-                "group": val("student.group"),
-                "tool": val("assistant.tool"),
+                                "tool": val("assistant.tool"),
                 "model": val("assistant.model"),
                 "project": val("project"),
                 "commit": val("checker.commit"),
