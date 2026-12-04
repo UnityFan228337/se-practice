@@ -1,0 +1,18 @@
+{
+  "metaTitle": "Personal portfolio | UnityFan228337",
+  "metaDescription": "A multilingual portfolio landing page designed with privacy in mind.",
+  "navHome": "Home",
+  "navContact": "Contact",
+  "eyebrow": "PERSONAL PORTFOLIO",
+  "title": "A small, honest introduction",
+  "intro": "This page is a starting point for a personal portfolio.",
+  "privacy": "Personal biography and project claims are omitted until the owner supplies verified details.",
+  "githubButton": "Open GitHub profile",
+  "languageUnavailable": "That language is unavailable. The English version is shown.",
+  "languageLoadError": "The language file could not be loaded. Please reload the page.",
+  "contactEyebrow": "CONTACT",
+  "contactTitle": "Find me on GitHub",
+  "contactText": "GitHub is the only contact channel shared on this page.",
+  "githubLink": "Visit profile",
+  "footer": "Personal details are limited by choice. No sensitive information is published."
+}

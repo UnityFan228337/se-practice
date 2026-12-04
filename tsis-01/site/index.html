@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A multilingual portfolio landing page with a privacy-first profile note.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Portfolio | UnityFan228337</title>
+  <script>
+    (() => {
+      const metadataByLocale = {
+        kk: {
+          title: "Жеке портфолио | UnityFan228337",
+          description: "Құпиялылықты ескеретін көптілді портфолио парағы.",
+        },
+        ru: {
+          title: "Личное портфолио | UnityFan228337",
+          description: "Многоязычная страница портфолио с приоритетом конфиденциальности.",
+        },
+        en: {
+          title: "Personal portfolio | UnityFan228337",
+          description: "A multilingual portfolio landing page designed with privacy in mind.",
+        },
+      };
+      const requestedLocale = new URLSearchParams(window.location.search).get("lang");
+      const locale = Object.prototype.hasOwnProperty.call(metadataByLocale, requestedLocale)
+        ? requestedLocale
+        : "en";
+
+      document.documentElement.lang = locale;
+      document.title = metadataByLocale[locale].title;
+      document.querySelector('meta[name="description"]').content =
+        metadataByLocale[locale].description;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Portfolio home">Portfolio<span aria-hidden="true">.</span></a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <nav class="language-nav" aria-label="Choose language">
+      <a href="?lang=kk#home" data-locale="kk" lang="kk">Қазақша</a>
+      <a href="?lang=ru#home" data-locale="ru" lang="ru">Русский</a>
+      <a href="?lang=en#home" data-locale="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="page-title">
+      <p class="eyebrow" data-i18n="eyebrow">PERSONAL PORTFOLIO</p>
+      <h1 id="page-title" data-i18n="title">A small, honest introduction</h1>
+      <p class="hero-copy" data-i18n="intro">This page is a starting point for a personal portfolio.</p>
+      <p class="privacy-note" data-i18n="privacy">Personal biography and project claims are omitted until the owner supplies verified details.</p>
+      <a class="contact-button" href="https://github.com/UnityFan228337" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="githubButton">Open GitHub profile</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <p class="account-name">github.com/UnityFan228337</p>
+    </section>
+
+    <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow" data-i18n="contactEyebrow">CONTACT</p>
+        <h2 id="contact-title" data-i18n="contactTitle">Find me on GitHub</h2>
+        <p data-i18n="contactText">GitHub is the only contact channel shared on this page.</p>
+      </div>
+      <a class="text-link" href="https://github.com/UnityFan228337" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="githubLink">Visit profile</span><span aria-hidden="true"> ↗</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer">Personal details are limited by choice. No sensitive information is published.</p>
+    <p class="language-status" id="language-status" role="alert" aria-live="assertive"></p>
+  </footer>
+</body>
+</html>

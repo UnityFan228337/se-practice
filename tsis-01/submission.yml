@@ -1,0 +1,67 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: Yaroslav
+  student_id: 25B030214
+  group: CSCI-2208
+  github: UnityFan228337
+
+assistant:
+  tool: Copilot SDK in VS Code
+  model: not displayed
+
+site:                           # exactly as in report.md section 9.1
+  url: https://tsis.free.nf/?lang=ru
+  final_commit: 690ffbe
+  release_tag: tsis-01-release
+  launch_date: 2026-12-01
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:                         # the checker prints these under --json "measured"
+  functional_requirements: 8
+  nonfunctional_requirements: 6
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 17
+  tests_passed: 15
+  exchanges: 6
+
+checker:                        # from your LAST run of python tests/check_tsis.py
+  pass: 26
+  fail: 0
+  error: 0
+  commit: bced922
+                                # (normally the commit just before you commit this file — that is fine)
+  known_fails: []
+
+review_findings:
+  # Three or more. One line each, and each one names what it is about: a requirement (FR-01,
+  # NFR-01), a story (US-01), a criterion (AC-01), a test (T-01), or a file.
+  # Worthless:        "The agent found some accessibility problems"
+  # Worth everything: "NFR-03: site/index.html had 4 images without alt; axe flagged them, fixed in a1b2c3d - accepted"
+  - "FR-02: site/app.js could render stale translations after rapid language changes; added a request-generation guard and verified reversed response timing in T-16."
+  - "AC-04: the static breakpoint test did not detect the deployed narrow-width overflow; removed the fixed body minimum width and tested the local page in three locales at 319 and 321 CSS px."
+  - "FR-03: the review offered AbortController cancellation or request sequencing; rejected cancellation in favor of a generation guard, verified by T-16."
+
+honesty:
+  free_plans_only: no
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: yes
+  runs_unedited: no
+  ai_usage_disclosed: yes
