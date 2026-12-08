@@ -44,7 +44,7 @@ h2 { margin: .4rem 0 1.5rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.0
 .lead { max-width: 620px; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.35rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1.1rem; border-radius: 8px; border: 1px solid var(--accent); text-decoration: none; cursor: pointer; }
-.primary { background: var(--accent); color: white; }
+.primary { background: var(--accent); color: #061009; }
 .secondary { background: transparent; color: var(--accent); }
 
 .section-heading { max-width: 760px; margin-bottom: 2.5rem; }
@@ -67,6 +67,7 @@ h2 { margin: .4rem 0 1.5rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.0
 .project-card ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: auto 0 1rem; }
 .project-card li { padding: .25rem .5rem; border-radius: 999px; background: var(--surface-soft); color: var(--accent); font-size: .78rem; }
 .text-button { align-self: flex-start; border: 0; background: transparent; color: var(--accent); padding: .4rem 0; cursor: pointer; font-weight: 800; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 .timeline { border-left: 2px solid var(--border); }
 .timeline article { position: relative; margin: 0; padding: 0 0 2rem 2rem; }

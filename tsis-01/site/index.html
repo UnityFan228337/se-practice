@@ -75,9 +75,9 @@
         <h2 data-i18n="projectsTitle">Selected work</h2>
       </div>
       <div class="filters reveal" aria-label="Project filters">
-        <button class="filter-button active" type="button" data-filter="all" data-i18n="filterAll">All</button>
-        <button class="filter-button" type="button" data-filter="python">Python</button>
-        <button class="filter-button" type="button" data-filter="web">Web</button>
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+        <button class="filter-button" type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
       </div>
       <div class="project-grid">
         <article class="project-card reveal" data-category="python web">
@@ -85,14 +85,20 @@
           <h3 data-i18n="projectOneTitle">se-practice</h3>
           <p data-i18n="projectOneText">A software engineering practice repository containing this portfolio project and course assignments.</p>
           <ul><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <a class="text-button" href="https://github.com/UnityFan228337/se-practice" target="_blank" rel="noopener noreferrer" data-i18n="openGithub">Open on GitHub</a>
+          <div class="project-actions">
+            <a class="text-button" href="https://github.com/UnityFan228337/se-practice" target="_blank" rel="noopener noreferrer" data-i18n="openGithub">Open on GitHub</a>
+            <button class="text-button project-preview" type="button" data-project="se-practice" data-i18n="viewProject">View project</button>
+          </div>
         </article>
         <article class="project-card reveal" data-category="python">
           <div class="project-mark" aria-hidden="text">02</div>
           <h3 data-i18n="projectTwoTitle">Practice</h3>
           <p data-i18n="projectTwoText">A practice repository for Python and SQL programming exercises created for PP2 coursework.</p>
           <ul><li>Python</li><li>SQL</li><li>Programming practice</li></ul>
-          <a class="text-button" href="https://github.com/UnityFan228337/Practice" target="_blank" rel="noopener noreferrer" data-i18n="openGithub">Open on GitHub</a>
+          <div class="project-actions">
+            <a class="text-button" href="https://github.com/UnityFan228337/Practice" target="_blank" rel="noopener noreferrer" data-i18n="openGithub">Open on GitHub</a>
+            <button class="text-button project-preview" type="button" data-project="practice" data-i18n="viewProject">View project</button>
+          </div>
         </article>
       </div>
     </section>

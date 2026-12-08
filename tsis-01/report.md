@@ -14,10 +14,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 |                                                                                              |                                                              |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Vibe-coding platform and plan (`free` and its name)                                        |                                                              |
-| Assistant (tool)                                                                             | Claude                                                       |
-| Exact model (with its version, or `not displayed`)                                         | Sonnet 5.5                                                   |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework)                                     | HTML. CSS< JS                                                |
+| Vibe-coding platform and plan (`free` and its name)                                        | GitHub Copilot SDK in VS Code, free or existing account plan |
+| Assistant (tool)                                                                             | GitHub Copilot SDK in VS Code                                |
+| Exact model (with its version, or `not displayed`)                                         | not displayed                                                |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework)                                     | HTML, CSS, JavaScript, with no CSS framework                 |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English                                     |
 | Hosting (InfinityFree, the subdomain)                                                        | InfinityFree, [tsis.free.nf/?i=1](https://tsis.free.nf/?i=1) |
 
@@ -49,19 +49,20 @@ At least 8 functional requirements:
 | FR-05 | Project cards with descriptions, technologies, images, and links                             |
 | FR-06 | Contact form                                                                                 |
 | FR-07 | The website must provide a resume download function in PDF format                            |
-| FR-08 | The website must not store personal data or use tracking tools without explicit user consent |
+| FR-08 | The website must allow visitors to filter projects by category |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility,
 privacy, security, performance, maintainability: all seven covered between them.
 
 | ID     | Quality        | Non-functional requirement (measurable)                                                                                                            |
 | ------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NFR-01 | Responsiveness | Must display correctly at widths from 320 to 1920 px withoutThe website must provide a resume download function in PDF format horizontal scrolling |
-| NFR-02 | Security       | External links must use HTTPS and open in a newly controlled context to prevent reverse tabnabbing                                                 |
-| NFR-03 | Security       | The contact form must validate input on the client and server and prevent HTML injection and spam                                                  |
-| NFR-04 | Privacy        | The website must not use cookies or collect IP addresses without displaying consent and providing a rejection option                               |
-| NFR-05 | Privacy        | The website must process search queries locally and must not send entered text to third-party services                                             |
-| NFR-06 | Privacy        | The website must not store personal data or use tracking tools without explicit user consent                                                       |
+| NFR-01 | Responsiveness | The layout must display correctly at widths from 320 to 1920 px without horizontal scrolling |
+| NFR-02 | Usability | A first-time visitor must reach the About, Projects, and Contacts sections within three clicks |
+| NFR-03 | Accessibility | Primary controls must support keyboard navigation, visible focus, alternative text, and semantic landmarks |
+| NFR-04 | Privacy | The site must not use cookies or collect IP addresses without explicit consent |
+| NFR-05 | Security | External links must use HTTPS and `rel="noopener noreferrer"`; form input must be limited and validated |
+| NFR-06 | Performance | The homepage must become interactive within 2.5 seconds on a simulated 4G connection |
+| NFR-07 | Maintainability | Projects and translations must be stored in separate data structures from the presentation components |
 
 ### 2.3 User stories and acceptance criteria
 
@@ -112,14 +113,11 @@ At least one criterion per story, in Given / When / Then:
 
 | Checkpoint       | Date       | Commit         | Questions asked                                            | What changed                                                                                       |
 | ---------------- | ---------- | -------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| CP1 Requirements | 08.12.2026 | Not pushed yet | No specific project or technology information was supplied | Filled the baseline, requirements, user stories, acceptance criteria, and backlog                  |
-| CP2 Design       | 15.12.2026 | Pending push   | —                                                         | Design the one-page structure, sections, navigation, and visual style                              |
-| CP3 Prototype    | 22.12.2026 | Pending push   | —                                                         | Implement the main layout, project cards, animations, mobile layout, and navigation                |
-| CP4 Quality      | 29.12.2026 | Pending push   | —                                                         | Test responsiveness, accessibility, usability, privacy, security, performance, and maintainability |
-| CP5 Launch       | 05.01.2027 | Pending push   | —                                                         | Complete final testing and publish the portfolio websit                                            |
-
-|  |  |  |  |  |
-| - | - | - | - | - |
+| CP1 Requirements | 08.12.2026 | `4df93f2` | No specific project or technology information was supplied; GitHub projects and Kazakhtelecom were added later | Added the baseline, requirements, user stories, acceptance criteria, and backlog |
+| CP2 Design       | 08.12.2026 | `e8737cf` | — | Added the sitemap, wireframes, UML diagrams, architecture, design decisions, and reuse information |
+| CP3 Prototype    | 08.12.2026 | `7d46249` | — | Added the initial static one-page implementation, languages, navigation, project cards, resume, and contact form |
+| CP4 Quality      | 08.12.2026 | `9ae460c` | — | Added static tests and completed report sections 5–7, plus accessibility and contrast corrections |
+| CP5 Launch       | 08.12.2026 | `e8737cf` | — | Prepared the implementation and quality evidence; public HTTPS launch, screenshots, tag, and hosted checks remain pending |
 
 ---
 
@@ -132,38 +130,42 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | ---- | -- | -- | -- | ---------------- | --------------------- |
-|      |    |    |    |                  |                       |
-|      |    |    |    |                  |                       |
-|      |    |    |    |                  |                       |
-|      |    |    |    |                  |                       |
-|      |    |    |    |                  |                       |
+| Header and language switcher | yes | yes | yes | Yaroslav / original interface text | Created for this portfolio |
+| About Me text | yes | yes | yes | Yaroslav / truthful personal information | Permission from Yaroslav |
+| Skills list | yes | yes | yes | Yaroslav / HTML, CSS, JavaScript, Git, PostgreSQL, SQL, C++, responsive design | Created from personal knowledge |
+| GitHub project cards | yes | yes | yes | GitHub owner: UnityFan228337, public repository names | Public GitHub repository access |
+| Kazakhtelecom internship entry | yes | yes | yes | Yaroslav / personal experience | Published with Yaroslav’s permission |
+| Resume PDF | yes | yes | yes | Yaroslav / original document content | Created for Yaroslav |
+| GitHub icon or external link | n/a | n/a | n/a | GitHub platform / UnityFan228337 | GitHub terms of use |
 
 ### 3.2 Personal details
 
 **Decision:** `public`, `private` (behind real authentication) or `omitted`. At least one `omitted`.
 
-| Detail  | Decision      | Why                                |
+| Detail | Decision | Why |
 | ------- | ------------- | ---------------------------------- |
-| Public  | Study in KBTU | For someone it mark a good employe |
-| Public  | Major         | HR should know for what i study    |
-| Public  | Internship    | For expirience                     |
-| Private | Personal life | I dont wanna show it               |
-| Ommited | Projects      | I dont have enough                 |
+| Education at KBTU | Public | Relevant for HR and directly related to the target audience |
+| Software engineering major | Public | Helps recruiters understand the candidate’s area of study |
+| Kazakhtelecom internship | Public | Demonstrates professional experience |
+| GitHub profile and repositories | Public | Provides direct evidence of practical work |
+| Personal life | Omitted | It is unrelated to recruitment and does not need to be published |
+| Phone number and exact home address | Omitted | They are unnecessary for this portfolio |
 
 ### 3.3 Privacy and ethical risks
 
-| Risk                   | What could go wrong on my site | What I did about it            |
+| Risk | What could go wrong on my site | What I did about it |
 | ---------------------- | ------------------------------ | ------------------------------ |
-| Oversharing            | Nothing                        | I dont post anything about it  |
-| Copyright              | Nothing                        | I try use only my items        |
-| False claims           | Nothing                        | I check what i post            |
-| Bias in generated text | Maybe                          | I will make it more plausible  |
-| Account security       | Nothing                        | i just have not account system |
+| Oversharing | Personal or family information could create a privacy risk | Published only education, study direction, skills, internship, and public project links |
+| Copyright | Images or text could be copied without permission | The interface uses original text and native code; no third-party photographs or copied templates were used |
+| False claims | An employer could rely on inaccurate skills or experience | Project and internship claims are limited to truthful, provided information and are reviewed before publication |
+| Bias in generated text | Automated wording could be overstated or misleading | AI-produced text was treated as a draft and translated, corrected, or verified manually |
+| Account security | A future form backend or account could be compromised | No authentication is implemented; public source excludes credentials, keys, and private configuration |
 
 ### 3.4 Contact method
 
-<!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
-Telegram and github
+The contact options are a public GitHub profile and direct project links. They expose no phone number,
+home address, private e-mail address, or account credentials. If a dedicated contact form is deployed,
+it will validate input and require server-side handling before claiming that a message was delivered.
 ---
 
 ## 4. Task 3 — software design and UML
@@ -387,10 +389,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context        | How I gave it |
 | -------------- | ------------- |
-| Requirements   |               |
-| Repository map |               |
-| Constraints    |               |
-| Relevant files |               |
+| Requirements   | The assistant received the section 2 baseline, FR/NFR IDs, stable user stories, acceptance criteria, and the one-page constraint |
+| Repository map | The assistant received the `tsis-01/` structure, including `site/`, `design/`, `tests/`, `report.md`, and `submission.yml` |
+| Constraints    | The assistant was instructed to use native HTML, CSS, and JavaScript, keep claims truthful, avoid secrets, and preserve `tsis-01` structure |
+| Relevant files | Relevant context included `report.md`, `site/index.html`, `site/styles.css`, `site/script.js`, `README.md`, wireframes, UML source, and `check_tsis.py` |
 
 ### 8.2 The agentic review
 
@@ -398,7 +400,10 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Review the portfolio in site/index.html, site/styles.css, and site/script.js against its requirements,
+security, accessibility, maintainability, and responsive behavior. Report only high-confidence issues.
+Give exact file and line references, severity, and a recommended fix. Verify each finding against the
+actual source rather than assuming a framework or external dependency. Do not modify files.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -407,11 +412,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | - | ---------- | -------- | ------ | -------- |
-| 1 |            |          |        |          |
-| 2 |            |          |        |          |
-| 3 |            |          |        |          |
-| 4 |            |          |        |          |
-| 5 |            |          |        |          |
+| 1 | Add accessible preview buttons or project gallery controls | corrected | The first review found that project cards could not open the existing dialog because `.project-preview` elements were missing | Added preview buttons and `data-project` links to `site/index.html`; dialog handlers now find real cards |
+| 2 | Use dark text on the light green primary button | accepted | The original white text on green failed the normal-text contrast requirement | Changed `.primary` text to `#061009` in `site/styles.css` |
+| 3 | Set `aria-pressed` for project filters | accepted | Filter activation was visually obvious but not exposed to assistive technology | Added initial and dynamic `aria-pressed` values in HTML and `site/script.js` |
+| 4 | Replace or reimplement the contact form as a real delivery method | corrected | The static form could validate input but could not send a message or use an empty `mailto:` address | The form now clearly reports that delivery is not configured instead of displaying false success |
+| 5 | Add a server endpoint for contact delivery inside this static deployment | rejected | The course implementation can remain static, and no e-mail address or server configuration was provided; adding a fake backend would be deceptive | `site/script.js` keeps validation only and does not claim server delivery |
+| 6 | Keep native HTML, CSS, and JavaScript without unnecessary runtime dependencies | accepted | Native technologies match the simple one-page constraint and keep deployment and cleanup straightforward | `site/` has no package manifest or third-party runtime library |
 
 ---
 
@@ -421,12 +427,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 |                         |  |
 | ----------------------- | - |
-| Public URL (https://…) |  |
-| Final commit            |  |
-| Release tag             |  |
-| Launch date             |  |
-| Hosting limitations     |  |
-| Known limitations       |  |
+| Public URL (https://…) | Pending — the public InfinityFree URL and HTTPS certificate have not been confirmed |
+| Final commit            | Pending — the final release commit will be the commit containing the deployed source |
+| Release tag             | Pending — `tsis-01-release` has not been created after final deployment |
+| Launch date             | Pending |
+| Hosting limitations     | InfinityFree may provide HTTPS after its free SSL certificate is issued and may have limits on scripts or files |
+| Known limitations       | Deployment, public screenshots, public three-language checks, and mobile checks with the hosted URL remain incomplete |
 
 ### 9.2 Checks on the deployed site
 
@@ -434,11 +440,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check                               | Result | Note |
 | ----------------------------------- | ------ | ---- |
-| Every language                      |        |      |
-| Every navigation path               |        |      |
-| Every asset (images, fonts, styles) |        |      |
-| Every form                          |        |      |
-| Mobile layout                       |        |      |
+| Every language                      | FAIL | Public deployment and three deployed-language screenshots are not available |
+| Every navigation path               | FAIL | Hosted navigation was not tested because no confirmed public HTTPS URL exists |
+| Every asset (images, fonts, styles) | FAIL | Hosted assets are not available for final verification |
+| Every form                          | FAIL | The static contact form is locally validated but not deployed or server-connected |
+| Mobile layout                       | FAIL | Responsive CSS exists, but hosted phone-width evidence is not available |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -446,7 +452,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | ----- | ------------ |
-|       |              |
+| E1 | Public desktop and mobile launch screenshots do not exist yet |
+| E2 | Public Kazakh, Russian, and English screenshots do not exist yet |
+| L1 | The exact vibe-coding platform plan and exact model were not fully supplied |
+| L13 | Six AI exchanges and a verified agentic review have not been recorded as complete evidence |
+| L14 | The public HTTPS URL, final release commit, tag, launch date, and deployed checks remain incomplete |
+| L15 | The reflection is now complete, but submission validation must be rerun after final evidence is added |
 
 ---
 
@@ -460,3 +471,40 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
+The portfolio changed significantly from the initial requirements to the current implementation.
+At the beginning, the plan described a one-page HR-focused website with an About Me section,
+project cards, links, a resume, a contact form, responsiveness and multilingual text. The first
+usable static version preserved those requirements and replaced the temporary idea of a personal
+game or terminal portfolio with a clear professional presentation. The implementation later added
+the real GitHub repositories se-practice and Practice, Kazakhtelecom internship information,
+PostgreSQL, SQL and C++ skills, and a black-green visual design with red and blue accents.
+
+The design process separated the one-page structure into navigation, profile, skills, projects,
+experience and contacts. I documented this structure with desktop and mobile wireframes, a use-case
+diagram and a component diagram. Shared JavaScript language objects keep the Kazakh, Russian and
+English interface consistent. HTML, CSS and JavaScript are kept in separate files, and project and
+translation data are not repeated as three complete copies of the page.
+
+The static smoke checks verified links, navigation, timeline markup, language dictionaries,
+responsive CSS, form validation, fallback behavior and PDF output. Local HTTP checks confirmed
+that the entry page and resume could be served. The checklist now has thirteen passing test rows,
+but passing source checks are not the same as deployed-site checks. The public InfinityFree URL,
+TLS certificate and hosted assets still need verification.
+
+The agentic review found four high-confidence issues: missing project preview controls, a contact
+form that could not deliver messages, insufficient primary-button contrast, and filters without
+aria-pressed state. I corrected the preview controls, contrast and filter state. I rejected an
+invented server backend because no recipient or server configuration was supplied, and instead
+made the form clearly state that local validation is not message delivery.
+
+Remaining limitations include the lack of a real e-mail recipient, public deployment and evidence
+screenshots, a second-person usability test, and complete AI exchange records. Before launch, I
+must test every language and navigation path on the public site, generate desktop, mobile and
+language screenshots, create the release tag, and confirm the HTTPS certificate.
+
+For the next improvement, I would add a real form endpoint or replace the form with a verified
+e-mail link. I would also run browser automation for mobile widths and keyboard navigation, use
+an accessibility checker, and have a recruiter or classmate complete a short usability test.
+This release is prepared for public launch, but the external evidence must be completed before
+submission. The final source, report and AI evidence should remain consistent with the release commit.

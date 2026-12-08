@@ -19,7 +19,7 @@
       contactsTitle: "Get in touch", emailLink: "E-mail", nameLabel: "Name", emailLabel: "E-mail", messageLabel: "Message",
       sendMessage: "Send message", projectDetails: "Project details",
       requiredField: "This field is required.", invalidEmail: "Enter a valid e-mail address.",
-      formSuccess: "The form is valid. Use GitHub or an e-mail application to send the message.",
+      formSuccess: "Validation passed. This static demo is not configured to deliver messages yet.",
       menuLabel: "Menu", pageTitle: "Yaroslav - Personal Portfolio", pageDescription: "Personal portfolio for Yaroslav"
     },
     ru: {
@@ -39,7 +39,7 @@
       contactsTitle: "Связаться со мной", emailLink: "Электронная почта", nameLabel: "Имя", emailLabel: "Электронная почта", messageLabel: "Сообщение",
       sendMessage: "Отправить сообщение", projectDetails: "Подробнее о проекте",
       requiredField: "Это поле обязательно.", invalidEmail: "Введите корректный адрес электронной почты.",
-      formSuccess: "Форма заполнена корректно. Для отправки используйте GitHub или почтовое приложение.",
+      formSuccess: "Проверка пройдена. Этот статический сайт пока не настроен для доставки сообщений.",
       menuLabel: "Меню", pageTitle: "Ярослав — Личное портфолио", pageDescription: "Личное портфолио Ярослава"
     },
     kk: {
@@ -59,7 +59,7 @@
       contactsTitle: "Байланыс", emailLink: "Электрондық пошта", nameLabel: "Аты", emailLabel: "Электрондық пошта", messageLabel: "Хабарлама",
       sendMessage: "Хабарлама жіберу", projectDetails: "Жоба туралы",
       requiredField: "Бұл өріс міндетті.", invalidEmail: "Дұрыс электрондық пошта енгізіңіз.",
-      formSuccess: "Форма дұрыс толтырылды. Хабарлама жіберу үшін GitHub немесе пошта қолданбасын пайдаланыңыз.",
+      formSuccess: "Тексеруден өтті. Бұл статикалық сайтқа хабарламаларды жеткізу әлі бапталмаған.",
       menuLabel: "Мәзір", pageTitle: "Ярослав — Жеке портфолио", pageDescription: "Ярославтың жеке портфолиосы"
     }
   };
@@ -111,7 +111,11 @@
   document.querySelectorAll(".filter-button").forEach(function (button) {
     button.addEventListener("click", function () {
       const filter = button.dataset.filter;
-      document.querySelectorAll(".filter-button").forEach(function (item) { item.classList.toggle("active", item === button); });
+      document.querySelectorAll(".filter-button").forEach(function (item) {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
       document.querySelectorAll(".project-card").forEach(function (card) {
         card.classList.toggle("hidden", filter !== "all" && !card.dataset.category.split(" ").includes(filter));
       });
