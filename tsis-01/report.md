@@ -339,7 +339,7 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | ---- | --------------- | ------ |
-| Python static smoke test (`tests/test_site.py`) | Entry-page structure, navigation, filtering, timeline, links, PDF, language dictionaries, responsive CSS, accessibility markers, form validation, UTF-8 metadata, fallback code, and image alternatives | 13 PASS, 0 FAIL |
+| Python static smoke check (inline test command) | Entry-page structure, navigation, filtering, timeline, links, PDF, language dictionaries, responsive CSS, accessibility markers, form validation, UTF-8 metadata, fallback code, and image alternatives | 13 PASS, 0 FAIL |
 
 ```text
 T-01 ... PASS
