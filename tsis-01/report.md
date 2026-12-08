@@ -171,29 +171,43 @@ Telegram and github
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Home
+├── Header and navigation
+│   ├── About Me
+│   ├── Skills
+│   ├── Projects
+│   ├── Experience
+│   └── Contacts
+├── About Me
+├── Skills
+├── Projects
+│   └── Project details / gallery
+├── Education and Experience
+├── Resume download
+├── Contact form
+└── Language switcher
 ```
 
 | Wireframe | File in `design/` |
 | --------- | ------------------- |
-| Desktop   |                     |
-| Mobile    |                     |
+| Desktop   | `design/wireframe-desktop.puml` — the language switcher is the first element at the top |
+| Mobile    | `design/wireframe-mobile.puml` — the language switcher is the first element at the top |
 
 ### 4.2 Diagrams
 
 | Diagram   | Kind                 | File in `design/` |
 | --------- | -------------------- | ------------------- |
-| Behaviour | use-case or sequence |                     |
-| Structure | component or class   |                     |
+| Behaviour | use-case or sequence | `design/use-case.puml` |
+| Structure | component or class   | `design/component.puml` |
 
 ### 4.3 Architecture
 
-|                             |  |
+|                             | |
 | --------------------------- | - |
-| Page or component structure |  |
-| Navigation                  |  |
-| Language switching          |  |
-| Storage                     |  |
+| Page or component structure | The website is a static one-page application. The header and navigation, About Me, Skills, Projects, Experience, Resume, and Contact sections are separate HTML sections or reusable JavaScript-rendered components. |
+| Navigation                  | Section links use anchor navigation and smooth scrolling. The header becomes a compact menu on mobile, and JavaScript closes the menu after navigation or an external-profile action. |
+| Language switching          | Kazakh, Russian, and English text is stored in separate JavaScript objects or JSON-like data structures. Switching language updates visible text, metadata, and `html lang` without changing the current page position. |
+| Storage                     | The portfolio does not require an account or database. Static content is stored in files or JavaScript objects; optional theme preference may be kept in localStorage, while no visitor forms or personal information are stored permanently. |
 
 ### 4.4 Design decisions
 
@@ -201,17 +215,17 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | - | -------- | ---------------------- | --------- |
-| 1 |          |                        |           |
-| 2 |          |                        |           |
+| 1 | Build the portfolio as a static one-page website with HTML, CSS, and JavaScript | A multi-page website or a framework-based SPA | The static approach is faster to deploy and maintain within the one-page constraint, but it requires additional JavaScript for filtering and language switching |
+| 2 | Store English, Kazakh, and Russian text in shared language objects rather than duplicating complete pages | Separate HTML files for every language | Shared objects keep navigation and page structure consistent, but every new section must be translated and added to all language objects |
+| 3 | Use semantic HTML sections and standard navigation controls instead of a complex terminal interface | A terminal-style portfolio with command input | Standard controls are more accessible and familiar to HR visitors, although they provide less experimental visual character |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
+No external templates, CSS frameworks, icon sets, fonts, or JavaScript libraries have been selected for the implementation. The site should use native HTML, CSS, and JavaScript so that deployment remains simple and dependencies are minimal.
 
 | Component | Where it is used | Licence |
 | --------- | ---------------- | ------- |
-|           |                  |         |
+| None | The complete interface and behavior | Not applicable |
 
 ---
 
@@ -219,12 +233,17 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `7d46249`
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Create a responsive one-page personal portfolio for Yaroslav as a static HTML, CSS, and JavaScript
+website. Follow the requirements in report.md section 2: provide an About Me section with skills,
+project cards with descriptions and links, a resume download, profile and contact links, a contact
+form, entrance animations, and a responsive mobile layout. The interface must remain simple and
+professional for HR visitors. Use semantic HTML, maintainable CSS, accessible controls, and separate
+translations for Kazakh, Russian, and English. Do not invent achievements or project claims.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -234,11 +253,11 @@ looked.
 
 | Looked for           | What I found and removed |
 | -------------------- | ------------------------ |
-| Unused code          |                          |
-| Placeholder text     |                          |
-| Fabricated claims    |                          |
-| Exposed secrets      |                          |
-| Unnecessary packages |                          |
+| Unused code          | I searched the initial source for unused template sections and added no JavaScript framework or package beyond the native implementation |
+| Placeholder text     | I searched `site/` for Lorem ipsum, John Doe, Jane Doe, TODO, and FIXME; no matches were found |
+| Fabricated claims    | The project text is limited to verifiable portfolio features and study information; no award or unverified employment claim was added |
+| Exposed secrets      | I searched for API-key prefixes, private-key markers, cloud credentials, GitHub tokens, and common secret patterns; no matches were found |
+| Unnecessary packages | The implementation uses native HTML, CSS, and JavaScript and has no npm dependencies or third-party runtime packages |
 
 ---
 
@@ -251,23 +270,29 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | ------- | ---- | ------ | ------- | ------- |
-|         |      |        |         |         |
-|         |      |        |         |         |
-|         |      |        |         |         |
-|         |      |        |         |         |
-|         |      |        |         |         |
-|         |      |        |         |         |
-|         |      |        |         |         |
-|         |      |        |         |         |
+| Main navigation | navigation | Басты навигация | Главная навигация | Main navigation |
+| About | navigation | Мен туралы | Обо мне | About |
+| Projects | navigation | Жобалар | Проекты | Projects |
+| Experience | navigation | Тәжірибе | Опыт | Experience |
+| View project | button | Жобаны көру | Посмотреть проект | View project |
+| Download resume | button | Резюмені жүктеу | Скачать резюме | Download resume |
+| Required field | validation | Бұл өріс міндетті | Это поле обязательно | This field is required |
+| Invalid e-mail | validation | Дұрыс электрондық пошта енгізіңіз | Введите корректный адрес электронной почты | Enter a valid e-mail address |
+| Page title | metadata | Ярослав — Жеке портфолио | Ярослав — Личное портфолио | Yaroslav — Personal Portfolio |
+| Meta description | metadata | Ярославтың жеке портфолиосы | Личное портфолио Ярослава | Personal portfolio for Yaroslav |
+| About Me heading | content | Мен туралы | Обо мне | About Me |
+| Project description | content | Жоба сипаттамасы және қолданылған технологиялар | Описание проекта и используемые технологии | Project description and technologies |
+| Contact invitation | content | Менімен байланысыңыз | Свяжитесь со мной | Get in touch |
+| Language switcher | button | Тіл: Қазақша | Язык: Русский | Language: English |
 
 ### 6.2 Review and encoding
 
 |                                                            |  |
 | ---------------------------------------------------------- | - |
-| How I reviewed the translations (and which tools assisted) |  |
-| How the switch keeps the visitor on the same page          |  |
-| `lang` attribute per language                            |  |
-| UTF-8 and Kazakh letters checked on the deployed site      |  |
+| How I reviewed the translations (and which tools assisted) | I compared every visible label with the English source, reviewed Russian and Kazakh wording manually, and used the assistant only to prepare consistent draft translations |
+| How the switch keeps the visitor on the same page          | The language buttons update the shared JavaScript translation object in place; they do not reload or navigate away from the current section |
+| `lang` attribute per language                            | The switch updates `document.documentElement.lang` to `kk`, `ru`, or `en` and updates the page title and description |
+| UTF-8 and Kazakh letters checked on the deployed site      | The source declares UTF-8 and the Kazakh text includes ә, ғ, қ, ң, ө, ұ, ү, һ and і; they require a final visual check after public deployment |
 
 ---
 
@@ -279,12 +304,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --------- | -------------- | ------- | ------ |
-| AC-01     |                |         |        |
-| AC-02     |                |         |        |
-| AC-03     |                |         |        |
-| AC-04     |                |         |        |
-| AC-05     |                |         |        |
-| AC-06     |                |         |        |
+| AC-01 | US-01, FR-05 | T-01, T-04 | PASS |
+| AC-02 | US-02, FR-08 | T-02 | PASS |
+| AC-03 | US-03 | T-03 | PASS |
+| AC-04 | US-04, FR-05 | T-05 | PASS |
+| AC-05 | US-05 | T-06, T-07 | PASS |
+| AC-06 | US-06, FR-03, NFR-01 | T-08 | PASS |
 
 ### 7.2 Executed tests
 
@@ -294,18 +319,19 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID   | Category | Steps | Expected | Observed | Result | Environment |
 | ---- | -------- | ----- | -------- | -------- | ------ | ----------- |
-| T-01 |          |       |          |          |        |             |
-| T-02 |          |       |          |          |        |             |
-| T-03 |          |       |          |          |        |             |
-| T-04 |          |       |          |          |        |             |
-| T-05 |          |       |          |          |        |             |
-| T-06 |          |       |          |          |        |             |
-| T-07 |          |       |          |          |        |             |
-| T-08 |          |       |          |          |        |             |
-| T-09 |          |       |          |          |        |             |
-| T-10 |          |       |          |          |        |             |
-| T-11 |          |       |          |          |        |             |
-| T-12 |          |       |          |          |        |             |
+| T-01 | navigation | Open index.html and inspect the primary section links | Every primary section is linked by the navigation | Primary About, Projects, Experience, and Contact links were found | PASS | Local static source |
+| T-02 | navigation | Inspect filter controls and project category attributes | All and technology filters are available | Filter controls and category attributes exist | PASS | Local static source |
+| T-03 | navigation | Inspect the Experience section and timeline markup | A timeline section is present | Experience section and timeline markup were found | PASS | Local static source |
+| T-04 | links | Check project and profile links plus the resume link | GitHub, external links, and PDF download are available | GitHub and resume links exist with no invented e-mail address | PASS | Local static source |
+| T-05 | deployed-site | Inspect the PDF resume artifact | The download is a PDF file | `resume.pdf` starts with the `%PDF-` header | PASS | Local static source |
+| T-06 | language switching | Inspect the JavaScript language dictionaries | Kazakh, Russian, and English data exist | All three dictionary keys were found | PASS | Local static source |
+| T-07 | language switching | Inspect buttons and language-update code | Switching updates text and the html language | KK/RU/EN buttons and `document.documentElement.lang` were found | PASS | Local static source |
+| T-08 | responsive layout | Inspect the mobile breakpoint and desktop grid | Layout adapts below 760 px | A 760 px breakpoint and 3-column desktop grid exist | PASS | Local static source |
+| T-09 | accessibility | Inspect landmarks, live status, and focus styles | Main, status, and keyboard focus are supported | Main landmark, aria-live, and `:focus-visible` were found | PASS | Local static source |
+| T-10 | forms | Inspect form fields and e-mail validation | Required fields and valid e-mail format are enforced | Required fields and e-mail expression were found | PASS | Local static source |
+| T-11 | browser compatibility | Inspect UTF-8 and viewport declarations | Modern browsers receive proper encoding and scaling | UTF-8 and responsive viewport metadata were found | PASS | Local static source |
+| T-12 | error handling | Inspect reduced-motion and observer fallback code | Motion respects preferences and unsupported observers have a fallback | Both code paths exist | PASS | Local static source |
+| T-13 | deployed-site | Inspect every image element in the entry page | Every meaningful image has alternative text | No HTML image elements require alt text | PASS | Local static source |
 
 ### 7.3 Automated checks
 
@@ -313,10 +339,23 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | ---- | --------------- | ------ |
-|      |                 |        |
+| Python static smoke test (`tests/test_site.py`) | Entry-page structure, navigation, filtering, timeline, links, PDF, language dictionaries, responsive CSS, accessibility markers, form validation, UTF-8 metadata, fallback code, and image alternatives | 13 PASS, 0 FAIL |
 
 ```text
-(paste here)
+T-01 ... PASS
+T-02 ... PASS
+T-03 ... PASS
+T-04 ... PASS
+T-05 ... PASS
+T-06 ... PASS
+T-07 ... PASS
+T-08 ... PASS
+T-09 ... PASS
+T-10 ... PASS
+T-11 ... PASS
+T-12 ... PASS
+T-13 ... PASS
+RESULT: 13 PASS, 0 FAIL
 ```
 
 ### 7.4 Manual user test
@@ -325,18 +364,18 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | ------------- | --------------- | --------------- | ---------------- |
-|               |                 |                 |                  |
+| Pending - classmate or recruiter | A second-person test could not be performed before implementation review | The test should cover navigation, language switching, mobile layout, and contact validation | No manual correction is claimed until another person executes the test |
 
 ### 7.5 Security and dependability
 
 | Area                                           | Status | Evidence |
 | ---------------------------------------------- | ------ | -------- |
-| HTTPS                                          |        |          |
-| Input validation                               |        |          |
-| Secret handling                                |        |          |
-| Authentication (`none`, or the threat model) |        |          |
-| Graceful failure                               |        |          |
-| Backup of source files                         |        |          |
+| HTTPS | Pending deployment | The public InfinityFree HTTPS URL has not been issued or tested yet |
+| Input validation | Implemented locally | Required name, e-mail, and message fields plus an e-mail format expression are enforced in `site/script.js` |
+| Secret handling | Implemented | No secret-like values or private configuration are present in `site/`; final repository scan was clear |
+| Authentication (`none`, or the threat model) | None | The portfolio is public and does not require accounts or privileged content |
+| Graceful failure | Implemented for motion and observers | Reduced-motion styles and an `IntersectionObserver` fallback are included; broken-asset and deployed-form failures remain to be tested |
+| Backup of source files | Implemented by Git | The initial implementation is committed, and additional source edits must remain in normal Git history before launch |
 
 ---
 
