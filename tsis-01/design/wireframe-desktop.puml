@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+salt
+{{
+  {RU v | "Yaroslav Portfolio" | [About] [Skills] [Projects] [Experience] [Contacts]}
+  ==
+  {
+    "About Me"
+    "Short professional introduction"
+    [Download Resume]
+  }
+  {
+    "Skills"
+    "[HTML] [CSS] [JavaScript] [Other]"
+  }
+  {
+    "Featured Projects"
+    {
+      [Project image 1] | [Project image 2] | [Project image 3]
+      "Project 1"        | "Project 2"        | "Project 3"
+      [View project]     | [View project]     | [View project]
+    }
+  }
+  {
+    "Experience and Education" | "Contact"
+    "Timeline entries"          | "Links and contact form"
+  }
+  ==
+  "Footer: GitHub | LinkedIn | Email"
+}}
+@enduml

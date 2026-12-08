@@ -69,8 +69,8 @@ h2 { margin: .4rem 0 1.5rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.0
 .text-button { align-self: flex-start; border: 0; background: transparent; color: var(--accent); padding: .4rem 0; cursor: pointer; font-weight: 800; }
 
 .timeline { border-left: 2px solid var(--border); }
-.timeline article { position: relative; margin-left: 1.5rem; padding: 0 0 2rem 1.5rem; }
-.timeline article::before { content: ""; position: absolute; left: -1.75rem; top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px rgba(99, 230, 163, .7); }
+.timeline article { position: relative; margin: 0; padding: 0 0 2rem 2rem; }
+.timeline article::before { content: ""; position: absolute; left: -7px; top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px rgba(99, 230, 163, .7); }
 .timeline article:nth-child(2)::before { background: var(--red); box-shadow: 0 0 18px rgba(255, 107, 107, .45); }
 .timeline time { color: var(--muted); }
 .timeline h3 { margin: .3rem 0; }

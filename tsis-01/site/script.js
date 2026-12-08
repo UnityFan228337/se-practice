@@ -12,7 +12,7 @@
       educationLabel: "Education", educationValue: "KBTU", focusLabel: "Focus", focusValue: "Software engineering",
       skillsTitle: "Technical foundations", projectsTitle: "GitHub projects", filterAll: "All",
       projectOneTitle: "se-practice", projectOneText: "A software engineering practice repository containing this portfolio project and course assignments.",
-      projectTwoTitle: "Practice", projectTwoText: "A Python practice repository created for PP2 coursework and programming exercises.",
+      projectTwoTitle: "Practice", projectTwoText: "A practice repository for Python and SQL programming exercises created for PP2 coursework.",
       openGithub: "Open on GitHub", viewProject: "View project", experienceTitle: "Education and experience",
       timelineOneTitle: "Software Engineering Study", timelineOneText: "Study at KBTU and practical web development assignments.",
       timelineTwoTitle: "Kazakhtelecom Internship", timelineTwoText: "Internship experience at Kazakhtelecom.",
@@ -32,7 +32,7 @@
       educationLabel: "Образование", educationValue: "KBTU", focusLabel: "Направление", focusValue: "Software engineering",
       skillsTitle: "Техническая база", projectsTitle: "Проекты на GitHub", filterAll: "Все",
       projectOneTitle: "se-practice", projectOneText: "Репозиторий практики по software engineering с этим портфолио и учебными заданиями.",
-      projectTwoTitle: "Practice", projectTwoText: "Репозиторий практики на Python для курса PP2 и программных упражнений.",
+      projectTwoTitle: "Practice", projectTwoText: "Репозиторий практики по Python и SQL для курса PP2 и программных упражнений.",
       openGithub: "Открыть на GitHub", viewProject: "Посмотреть проект", experienceTitle: "Образование и опыт",
       timelineOneTitle: "Изучение software engineering", timelineOneText: "Обучение в KBTU и практические задания по веб-разработке.",
       timelineTwoTitle: "Стажировка в Казахтелеком", timelineTwoText: "Опыт стажировки в Казахтелеком.",
@@ -52,7 +52,7 @@
       educationLabel: "Білім", educationValue: "KBTU", focusLabel: "Бағыт", focusValue: "Software engineering",
       skillsTitle: "Техникалық негіздер", projectsTitle: "GitHub жобалары", filterAll: "Барлығы",
       projectOneTitle: "se-practice", projectOneText: "Бұл портфолио мен оқу тапсырмалары қамтылған software engineering практика репозиториі.",
-      projectTwoTitle: "Practice", projectTwoText: "PP2 курсы мен программалау жаттығуларына арналған Python практика репозиториі.",
+      projectTwoTitle: "Practice", projectTwoText: "PP2 курсы мен Python және SQL программалау жаттығуларына арналған практика репозиториі.",
       openGithub: "GitHub-та ашу", viewProject: "Жобаны көру", experienceTitle: "Білім және тәжірибе",
       timelineOneTitle: "Software engineering оқу", timelineOneText: "KBTU бағдарламасын және практикалық веб-жобаларды оқу.",
       timelineTwoTitle: "Қазахтелеком стажировкасы", timelineTwoText: "Қазахтелеком компаниясындағы стажировка тәжірибесі.",
@@ -66,7 +66,7 @@
 
   const projectDetails = {
     "se-practice": { title: { en: "se-practice", ru: "se-practice", kk: "se-practice" }, description: { en: "A software engineering practice repository with the personal portfolio and course assignments.", ru: "Репозиторий практики по software engineering с личным портфолио и учебными заданиями.", kk: "Жеке портфолио мен оқу тапсырмалары бар software engineering практика репозиториі." } },
-    practice: { title: { en: "Practice", ru: "Practice", kk: "Practice" }, description: { en: "A Python practice repository created for PP2 coursework and programming exercises.", ru: "Репозиторий практики на Python для курса PP2 и программных упражнений.", kk: "PP2 курсы мен программалау жаттығуларына арналған Python практика репозиториі." } }
+    practice: { title: { en: "Practice", ru: "Practice", kk: "Practice" }, description: { en: "A Python and SQL practice repository created for PP2 coursework and programming exercises.", ru: "Репозиторий практики по Python и SQL для курса PP2 и программных упражнений.", kk: "PP2 курсы мен Python және SQL программалау жаттығуларына арналған практика репозиториі." } }
   };
 
   function applyLanguage(lang) {
