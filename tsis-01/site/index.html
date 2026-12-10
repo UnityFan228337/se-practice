@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio for Yaroslav">
+  <title>Yaroslav - Personal Portfolio</title>
+  <link rel="stylesheet" href="styles.css?v=20261210">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <div class="language-switcher" aria-label="Language">
+        <button class="language-button active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="language-button" type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button class="language-button" type="button" data-lang="kk" aria-pressed="false">KK</button>
+      </div>
+      <a class="brand" href="#home" aria-label="Yaroslav - homepage">Yaroslav</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="menu-label">Menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#contacts" data-i18n="navContacts">Contacts</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow" data-i18n="heroEyebrow">Personal portfolio</p>
+        <h1 data-i18n="heroTitle">Yaroslav</h1>
+        <p class="lead" data-i18n="heroLead">Software engineering student interested in clear interfaces and useful web projects.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects" data-i18n="viewProjects">View projects</a>
+          <a class="button secondary" href="resume.pdf" download data-i18n="downloadResume">Download resume</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="sectionAbout">About Me</p>
+        <h2 data-i18n="aboutTitle">Learning through practical software projects</h2>
+      </div>
+      <div class="about-grid reveal">
+        <p data-i18n="aboutText">I am a software engineering student at KBTU. I use personal and study projects to improve my HTML, CSS, JavaScript, Git, and teamwork skills.</p>
+        <div class="facts" aria-label="Personal information">
+          <div><span data-i18n="educationLabel">Education</span><strong data-i18n="educationValue">KBTU</strong></div>
+          <div><span data-i18n="focusLabel">Focus</span><strong data-i18n="focusValue">Software engineering</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="navSkills">Skills</p>
+        <h2 data-i18n="skillsTitle">Technical foundations</h2>
+      </div>
+      <div class="skill-list reveal" aria-label="Skills">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>PostgreSQL</span><span>SQL</span><span>C++</span><span>Responsive design</span>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="navProjects">Projects</p>
+        <h2 data-i18n="projectsTitle">Selected work</h2>
+      </div>
+      <div class="filters reveal" aria-label="Project filters">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+        <button class="filter-button" type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+      </div>
+      <div class="project-grid">
+        <article class="project-card reveal" data-category="python web">
+          <div class="project-mark" aria-hidden="text">01</div>
+          <h3 data-i18n="projectOneTitle">se-practice</h3>
+          <p data-i18n="projectOneText">A software engineering practice repository containing this portfolio project and course assignments.</p>
+          <ul><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="project-actions">
+            <a class="text-button" href="https://github.com/UnityFan228337/se-practice" target="_blank" rel="noopener noreferrer" data-i18n="openGithub">Open on GitHub</a>
+            <button class="text-button project-preview" type="button" data-project="se-practice" data-i18n="viewProject">View project</button>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="python">
+          <div class="project-mark" aria-hidden="text">02</div>
+          <h3 data-i18n="projectTwoTitle">Practice</h3>
+          <p data-i18n="projectTwoText">A practice repository for Python and SQL programming exercises created for PP2 coursework.</p>
+          <ul><li>Python</li><li>SQL</li><li>Programming practice</li></ul>
+          <div class="project-actions">
+            <a class="text-button" href="https://github.com/UnityFan228337/Practice" target="_blank" rel="noopener noreferrer" data-i18n="openGithub">Open on GitHub</a>
+            <button class="text-button project-preview" type="button" data-project="practice" data-i18n="viewProject">View project</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="navExperience">Experience</p>
+        <h2 data-i18n="experienceTitle">Education and experience</h2>
+      </div>
+      <div class="timeline reveal">
+        <article><time>Present</time><h3 data-i18n="timelineOneTitle">Software Engineering Study</h3><p data-i18n="timelineOneText">Study at KBTU and practical web development assignments.</p></article>
+        <article><time>Internship</time><h3 data-i18n="timelineTwoTitle">Kazakhtelecom Internship</h3><p data-i18n="timelineTwoText">Internship experience at Kazakhtelecom.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="navContacts">Contacts</p>
+        <h2 data-i18n="contactsTitle">Get in touch</h2>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="profile-links">
+          <a href="https://github.com/UnityFan228337" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:" data-i18n="emailLink">E-mail</a>
+        </div>
+        <form id="contact-form" novalidate>
+          <label for="name" data-i18n="nameLabel">Name</label>
+          <input id="name" name="name" required maxlength="80" autocomplete="name">
+          <label for="email" data-i18n="emailLabel">E-mail</label>
+          <input id="email" name="email" type="email" required maxlength="120" autocomplete="email">
+          <label for="message" data-i18n="messageLabel">Message</label>
+          <textarea id="message" name="message" required maxlength="5000" rows="5"></textarea>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="button primary" type="submit" data-i18n="sendMessage">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" data-i18n="projectDetails">Project details</p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+  </dialog>
+
+  <footer>
+    <p>© <span id="year"></span> Yaroslav</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

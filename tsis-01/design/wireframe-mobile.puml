@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+salt
+{{
+  {[RU v] | "Portfolio" | [Menu]}
+  ==
+  {
+    "About Me"
+    "Professional introduction"
+    [Download Resume]
+  }
+  {
+    "Skills"
+    "[HTML]"
+    "[CSS]"
+    "[JavaScript]"
+  }
+  {
+    "Featured Projects"
+    [Project image]
+    "Project title"
+    "Brief description"
+    [View project]
+  }
+  {
+    "Experience"
+    "Timeline entry"
+  }
+  {
+    "Contact"
+    "Links and contact form"
+  }
+  ==
+  "Footer"
+}}
+@enduml

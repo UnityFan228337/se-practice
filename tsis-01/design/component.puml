@@ -1,0 +1,22 @@
+@startuml
+package "Browser" {
+  component "Header and Navigation" as Header
+  component "About and Skills" as Profile
+  component "Project Catalog" as Projects
+  component "Experience Timeline" as Timeline
+  component "Resume and Contacts" as Resume
+  component "Language Controller" as Language
+  component "Language Data" as Text
+  component "Project Data" as Data
+  component "Contact Form" as Form
+}
+
+Header --> Profile
+Header --> Projects
+Header --> Timeline
+Header --> Resume
+Language --> Text : loads translations
+Projects --> Data : reads project records
+Projects --> Text : reads labels
+Form --> Text : reads validation labels
+@enduml

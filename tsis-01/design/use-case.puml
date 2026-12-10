@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor "Recruiter / HR visitor" as Visitor
+rectangle "One-page personal portfolio" {
+  usecase "Browse About and Skills" as About
+  usecase "Browse Projects" as Projects
+  usecase "Filter Projects" as Filter
+  usecase "Open Project Gallery" as Gallery
+  usecase "View Experience Timeline" as Timeline
+  usecase "Download Resume" as Resume
+  usecase "Switch Language" as Language
+  usecase "Send Contact Request" as Contact
+}
+
+Visitor --> About
+Visitor --> Projects
+Visitor --> Filter
+Visitor --> Gallery
+Visitor --> Timeline
+Visitor --> Resume
+Visitor --> Language
+Visitor --> Contact
+
+Projects .> Filter : <<include>>
+Projects .> Gallery : <<include>>
+@enduml
