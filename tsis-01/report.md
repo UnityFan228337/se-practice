@@ -117,7 +117,7 @@ At least one criterion per story, in Given / When / Then:
 | CP2 Design       | 08.12.2026 | `e8737cf` | — | Added the sitemap, wireframes, UML diagrams, architecture, design decisions, and reuse information |
 | CP3 Prototype    | 08.12.2026 | `7d46249` | — | Added the initial static one-page implementation, languages, navigation, project cards, resume, and contact form |
 | CP4 Quality      | 08.12.2026 | `9ae460c` | — | Added static tests and completed report sections 5–7, plus accessibility and contrast corrections |
-| CP5 Launch       | 08.12.2026 | `e8737cf` | — | Prepared the implementation and quality evidence; public HTTPS launch, screenshots, tag, and hosted checks remain pending |
+| CP5 Launch       | 08.12.2026 | `c7d6412` | — | The owner-provided public HTTPS site is now reachable. Public language and navigation checks were run on 2026-12-10; form delivery, exact 320 px verification, release-tag alignment, and source/deployed PDF consistency remain unresolved |
 
 ---
 
@@ -325,7 +325,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-02 | navigation | Inspect filter controls and project category attributes | All and technology filters are available | Filter controls and category attributes exist | PASS | Local static source |
 | T-03 | navigation | Inspect the Experience section and timeline markup | A timeline section is present | Experience section and timeline markup were found | PASS | Local static source |
 | T-04 | links | Check project and profile links plus the resume link | GitHub, external links, and PDF download are available | GitHub and resume links exist with no invented e-mail address | PASS | Local static source |
-| T-05 | deployed-site | Inspect the PDF resume artifact | The download is a PDF file | `resume.pdf` starts with the `%PDF-` header | PASS | Local static source |
+| T-05 | links | Inspect the resume link and local PDF artifact | The download link points to a PDF file | The link targets `resume.pdf`; the local file starts with the `%PDF-` header | PASS | Local static source |
 | T-06 | language switching | Inspect the JavaScript language dictionaries | Kazakh, Russian, and English data exist | All three dictionary keys were found | PASS | Local static source |
 | T-07 | language switching | Inspect buttons and language-update code | Switching updates text and the html language | KK/RU/EN buttons and `document.documentElement.lang` were found | PASS | Local static source |
 | T-08 | responsive layout | Inspect the mobile breakpoint and desktop grid | Layout adapts below 760 px | A 760 px breakpoint and 3-column desktop grid exist | PASS | Local static source |
@@ -333,7 +333,8 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-10 | forms | Inspect form fields and e-mail validation | Required fields and valid e-mail format are enforced | Required fields and e-mail expression were found | PASS | Local static source |
 | T-11 | browser compatibility | Inspect UTF-8 and viewport declarations | Modern browsers receive proper encoding and scaling | UTF-8 and responsive viewport metadata were found | PASS | Local static source |
 | T-12 | error handling | Inspect reduced-motion and observer fallback code | Motion respects preferences and unsupported observers have a fallback | Both code paths exist | PASS | Local static source |
-| T-13 | deployed-site | Inspect every image element in the entry page | Every meaningful image has alternative text | No HTML image elements require alt text | PASS | Local static source |
+| T-13 | accessibility | Inspect every image element in the entry page | Every meaningful image has alternative text | No HTML image elements require alt text | PASS | Local static source |
+| T-14 | deployed-site | Open the public HTTPS page, switch EN/RU/KK, visit all five section anchors, and request CSS, JavaScript, and PDF assets | The page and assets load; language controls update the document language; deployed assets match the released source | The public page rendered; all three language buttons updated `html lang` and the title; all five anchors navigated; CSS, JavaScript, and PDF returned 200. The hosted PDF is 51,469 bytes while the repository copy is 840 bytes, so deployment/source consistency failed | FAIL | Integrated browser, public HTTPS URL, 2026-12-10 |
 
 ### 7.3 Automated checks
 
@@ -341,24 +342,17 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | ---- | --------------- | ------ |
-| Python static smoke check (inline test command) | Entry-page structure, navigation, filtering, timeline, links, PDF, language dictionaries, responsive CSS, accessibility markers, form validation, UTF-8 metadata, fallback code, and image alternatives | 13 PASS, 0 FAIL |
+| TSIS checker (`python tests/check_tsis.py`) | Assignment structure and required report/evidence sections | Latest run: 26 PASS, 0 FAIL, 0 ERROR |
+| Submission validator (`python tests/validate_submission.py`) | Submission declaration shape and consistency with the checker | Latest run: 14 PASS, 0 FAIL, 0 ERROR |
 
 ```text
-T-01 ... PASS
-T-02 ... PASS
-T-03 ... PASS
-T-04 ... PASS
-T-05 ... PASS
-T-06 ... PASS
-T-07 ... PASS
-T-08 ... PASS
-T-09 ... PASS
-T-10 ... PASS
-T-11 ... PASS
-T-12 ... PASS
-T-13 ... PASS
-RESULT: 13 PASS, 0 FAIL
+SUMMARY pass=26 fail=0 error=0   (26 checks)
+SUMMARY pass=14 fail=0 error=0   (14 checks)
 ```
+
+The 13 initial T-01–T-13 entries were recorded source inspections, not a retained runnable site-test
+suite. T-14 is an observed public-browser check. No claim is made that the static contact form sends
+messages or that an exact 320 px hosted viewport was tested.
 
 ### 7.4 Manual user test
 
@@ -372,11 +366,11 @@ With at least one other person. Their role, not their name.
 
 | Area                                           | Status | Evidence |
 | ---------------------------------------------- | ------ | -------- |
-| HTTPS | Pending deployment | The public InfinityFree HTTPS URL has not been issued or tested yet |
+| HTTPS | Pass for page delivery | The public HTTPS page and its CSS, JavaScript, and PDF endpoints returned successfully in the integrated browser on 2026-12-10; this does not verify the entire deployment |
 | Input validation | Implemented locally | Required name, e-mail, and message fields plus an e-mail format expression are enforced in `site/script.js` |
 | Secret handling | Implemented | No secret-like values or private configuration are present in `site/`; final repository scan was clear |
 | Authentication (`none`, or the threat model) | None | The portfolio is public and does not require accounts or privileged content |
-| Graceful failure | Implemented for motion and observers | Reduced-motion styles and an `IntersectionObserver` fallback are included; broken-asset and deployed-form failures remain to be tested |
+| Graceful failure | Partial | Reduced-motion styles and an `IntersectionObserver` fallback are included; the contact form does not deliver messages and the hosted PDF differs from the repository copy |
 | Backup of source files | Implemented by Git | The initial implementation is committed, and additional source edits must remain in normal Git history before launch |
 
 ---
@@ -427,12 +421,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 |                         |  |
 | ----------------------- | - |
-| Public URL (https://…) | Pending — the public InfinityFree URL and HTTPS certificate have not been confirmed |
-| Final commit            | Pending — the final release commit will be the commit containing the deployed source |
-| Release tag             | Pending — `tsis-01-release` has not been created after final deployment |
-| Launch date             | Pending |
-| Hosting limitations     | InfinityFree may provide HTTPS after its free SSL certificate is issued and may have limits on scripts or files |
-| Known limitations       | Deployment, public screenshots, public three-language checks, and mobile checks with the hosted URL remain incomplete |
+| Public URL (https://…) | `https://tsis.free.nf/?i=2` — opened and checked in the integrated browser on 2026-12-10 |
+| Final commit            | `c7d6412` — the owner-declared deployed source commit; the local cache-busting edit is not uploaded |
+| Release tag             | `tsis-01-release` exists, but currently points to `92950cd`, not `c7d6412`; it must be aligned before claiming a matching release |
+| Launch date             | 2026-12-08 — owner-declared |
+| Hosting limitations     | The site is served over HTTPS. Hosting-panel access was not available during this check, so uploads and control-panel settings were not independently inspected |
+| Known limitations       | The hosted PDF is 51,469 bytes versus 840 bytes in the repository; the contact form is validation-only; the current hosted HTML still references unversioned `styles.css`; exact 320 px mobile behavior and a second-person test remain unverified |
 
 ### 9.2 Checks on the deployed site
 
@@ -440,11 +434,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check                               | Result | Note |
 | ----------------------------------- | ------ | ---- |
-| Every language                      | FAIL | Public deployment and three deployed-language screenshots are not available |
-| Every navigation path               | FAIL | Hosted navigation was not tested because no confirmed public HTTPS URL exists |
-| Every asset (images, fonts, styles) | FAIL | Hosted assets are not available for final verification |
-| Every form                          | FAIL | The static contact form is locally validated but not deployed or server-connected |
-| Mobile layout                       | FAIL | Responsive CSS exists, but hosted phone-width evidence is not available |
+| Every language                      | PASS | On the public page, EN/RU/KK updated visible text, `html lang`, and title |
+| Every navigation path               | PASS | About, Skills, Projects, Experience, and Contacts anchors all navigated |
+| Every asset (images, fonts, styles) | FAIL | CSS (200, 74 rules) and JavaScript (200) loaded; PDF returned 200 but differs from the repository copy (51,469 vs 840 bytes) |
+| Every form                          | FAIL | The static form validates input but does not deliver messages; the `mailto:` link has no recipient |
+| Mobile layout                       | FAIL | At the browser's measured 488 px viewport, `scrollWidth` equaled `clientWidth`; the required exact 320 px hosted check is not yet verified |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -452,12 +446,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | ----- | ------------ |
-| E1 | Public desktop and mobile launch screenshots do not exist yet |
-| E2 | Public Kazakh, Russian, and English screenshots do not exist yet |
-| L1 | The exact vibe-coding platform plan and exact model were not fully supplied |
-| L13 | Six AI exchanges and a verified agentic review have not been recorded as complete evidence |
-| L14 | The public HTTPS URL, final release commit, tag, launch date, and deployed checks remain incomplete |
-| L15 | The reflection is now complete, but submission validation must be rerun after final evidence is added |
+| none | The structural checker has no remaining FAIL/ERROR after the public launch record was added. The deployment limitations and FAIL results are listed explicitly in §9.1–§9.2; this does not mean every hosted behavior passed. |
 
 ---
 
